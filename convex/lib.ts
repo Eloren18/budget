@@ -1,5 +1,7 @@
 // Shared helpers (not Convex endpoints).
 
+import type { QueryCtx } from "./_generated/server";
+
 export const ADMIN_EMAIL = "keremladkeholland@gmail.com";
 export const SESSION_MAX_AGE_MS = 1000 * 60 * 60 * 24 * 180; // sign in again after ~6 months
 export const OTP_TTL_MS = 1000 * 60 * 10; // codes valid 10 minutes
@@ -20,11 +22,12 @@ export function randomToken(): string {
 }
 
 // Returns the session row for a valid, unexpired token — else null.
-export async function sessionOf(ctx: { db: any }, token: string) {
+// QueryCtx suffices for callers from mutations too (MutationCtx is structurally compatible).
+export async function sessionOf(ctx: QueryCtx, token: string) {
   if (!token) return null;
   const s = await ctx.db
     .query("sessions")
-    .withIndex("by_token", (q: any) => q.eq("token", token))
+    .withIndex("by_token", (q) => q.eq("token", token))
     .first();
   if (!s) return null;
   if (Date.now() - s.createdAt > SESSION_MAX_AGE_MS) return null;

@@ -12,6 +12,7 @@ import type * as access from "../access.js";
 import type * as admin from "../admin.js";
 import type * as auth from "../auth.js";
 import type * as budget from "../budget.js";
+import type * as crons from "../crons.js";
 import type * as lib from "../lib.js";
 
 import type {
@@ -25,6 +26,7 @@ declare const fullApi: ApiFromModules<{
   admin: typeof admin;
   auth: typeof auth;
   budget: typeof budget;
+  crons: typeof crons;
   lib: typeof lib;
 }>;
 

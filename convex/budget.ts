@@ -5,6 +5,7 @@ import { sessionOf } from "./lib";
 // The signed-in user's budget. Null = not signed in; {data:null} = signed in, no budget yet.
 export const get = query({
   args: { token: v.string() },
+  returns: v.union(v.null(), v.object({ data: v.union(v.string(), v.null()), updatedAt: v.number() })),
   handler: async (ctx, { token }) => {
     const s = await sessionOf(ctx, token);
     if (!s) return null;
@@ -19,6 +20,7 @@ export const get = query({
 // Whole-blob upsert, last-write-wins by the client's updatedAt stamp.
 export const save = mutation({
   args: { token: v.string(), data: v.string(), updatedAt: v.number() },
+  returns: v.null(),
   handler: async (ctx, { token, data, updatedAt }) => {
     const s = await sessionOf(ctx, token);
     if (!s) throw new ConvexError("Not signed in.");
@@ -31,5 +33,6 @@ export const save = mutation({
     else if (updatedAt >= row.updatedAt) await ctx.db.patch(row._id, { data, updatedAt });
     // else: stale write from an out-of-date device — ignored; the subscription
     // will hand that device the newer copy.
+    return null;
   },
 });
