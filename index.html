@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="bacon">
 <head>
 <meta charset="UTF-8">
 <!-- Content-Security-Policy: only allow code/styles/connections from these exact
@@ -9,11 +9,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://esm.sh https://cdn.jsdelivr.net https://esm.run https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://*.convex.cloud wss://*.convex.cloud http://localhost:* ws://localhost:* https://esm.sh https://cdn.jsdelivr.net https://esm.run https://unpkg.com; base-uri 'self'; object-src 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M5 8.5A2 2 0 0 1 7 6.5h9a2 2 0 0 1 2 2V9h.5a1 1 0 0 1 1 1v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8.5Z' fill='none' stroke='white' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='13' r='1.3' fill='white'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23cf4a16'/%3E%3Crect x='2' y='2' width='20' height='20' fill='%2315101a'/%3E%3Cpath d='M5 8.5A2 2 0 0 1 7 6.5h9a2 2 0 0 1 2 2V9h.5a1 1 0 0 1 1 1v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8.5Z' fill='none' stroke='%23f0702c' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='13' r='1.3' fill='%23f0702c'/%3E%3C/svg%3E">
 <title>Budget</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Quicksand:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bodoni+Moda:wght@600;800&family=Orbitron:wght@600;800&family=Quicksand:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --radius: 16px; --radius-sm: 10px;
@@ -96,6 +96,114 @@
   [data-theme="brutalist"] .btn:active, [data-theme="brutalist"] .chip:active { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--text); }
   [data-theme="brutalist"] h1, [data-theme="brutalist"] .section > h2 { text-transform:uppercase; }
   [data-theme="glass"] .card, [data-theme="glass"] .section, [data-theme="glass"] .modal, [data-theme="glass"] .tabs, [data-theme="glass"] .seg, [data-theme="glass"] .chip, [data-theme="glass"] .badge, [data-theme="glass"] .kpi, [data-theme="glass"] .pool, [data-theme="glass"] .group, [data-theme="glass"] .btn, [data-theme="glass"] input.text, [data-theme="glass"] input.money, [data-theme="glass"] select.text { backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+
+  /* ===== BACON — after Francis Bacon's paintings: a flat burnt-orange ground with an arena ellipse,
+     dark voids hung in gilt frames behind glass, pale space-frame cages, curtain striations,
+     a flesh-pink smear under each title, isolating rings and small arrows. ===== */
+  html[data-theme="bacon"] {
+    --font:"Archivo","Inter",system-ui,sans-serif;
+    --bg:#cf4a16;
+    --bg-grad: repeating-linear-gradient(0deg, rgba(0,0,0,.035) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px);
+    --surface:#15101a; --surface-2:#1f1724; --elevated:#271d2d; --text:#efe5d3; --muted:#b9a995; --faint:#857567;
+    --border:#5a4a55; --border-soft:#33283a; --primary:#f0702c; --primary-ink:#160d08;
+    --save:#8fc48a; --save-soft:rgba(143,196,138,.16); --spend:#c3a0e6; --spend-soft:rgba(195,160,230,.16);
+    --expense:#e09a9a; --expense-soft:rgba(224,154,154,.18); --over:#ff5a5f; --warn:#e3b341;
+    --radius:0px; --radius-sm:0px;
+    --shadow: 0 2px 0 rgba(0,0,0,.35), 0 18px 34px rgba(60,14,0,.38);
+    --shadow-lg: 0 30px 70px rgba(40,8,0,.55);
+    --gilt: linear-gradient(135deg,#7a5a1c 0%,#e9cd7e 22%,#a17a2a 45%,#f3dc97 62%,#8a6720 82%,#d9b964 100%);
+    --cage: rgba(233,205,126,.32); --cx:12px; --cy:9px;
+  }
+  [data-theme="bacon"] ::selection { background:var(--primary); color:#000; }
+
+  /* the ground: an elliptical arena on the orange field, and a bare bulb on its cord */
+  [data-theme="bacon"] body::after { content:""; position:fixed; left:50%; bottom:-24vh; width:128vw; height:56vh; transform:translateX(-50%);
+    border:2px solid rgba(22,8,3,.38); border-radius:50%; background:rgba(110,26,0,.20); pointer-events:none; z-index:-1; }
+  @media (min-width:1200px) {
+    [data-theme="bacon"] body::before { content:""; position:fixed; top:0; left:calc(50% + 530px); width:14px; height:86px; pointer-events:none;
+      background: linear-gradient(#17100c,#17100c) 50% 0 / 1.5px 74px no-repeat,
+                  radial-gradient(circle, #f8ecc0 0 36%, #17100c 38% 50%, transparent 52%) 50% 100% / 14px 14px no-repeat; }
+  }
+
+  /* header sits directly on the orange */
+  [data-theme="bacon"] .brand h1 { color:#160b06; font-size:24px; }
+  [data-theme="bacon"] .brand p { color:#3d1606; }
+  [data-theme="bacon"] .toolbar > .icon-btn { color:#1a0d07; }
+  [data-theme="bacon"] .logo { background:#15101a; color:var(--primary); border-radius:0; border:2px solid #e3c877; box-shadow:inset 0 0 0 1px #000, var(--shadow); }
+  [data-theme="bacon"] h1, [data-theme="bacon"] .section > h2, [data-theme="bacon"] .modal h3,
+  [data-theme="bacon"] .kpi .kv, [data-theme="bacon"] .month-label, [data-theme="bacon"] .save-more .tval {
+    font-family:"Bodoni Moda","Bodoni MT","Didot",Georgia,serif; font-weight:700; letter-spacing:0; }
+  [data-theme="bacon"] .month-label { font-size:15.5px; }
+  [data-theme="bacon"] .seg, [data-theme="bacon"] .chip { border-color:#000; }
+  [data-theme="bacon"] .seg { box-shadow:0 0 0 1px rgba(233,205,126,.55), var(--shadow); }
+  [data-theme="bacon"] .badge { background:#15101a; border-color:#000; border-radius:0; text-transform:uppercase; letter-spacing:.08em; font-size:10.5px; }
+  [data-theme="bacon"] .badge.done { background:#15101a; color:var(--save); border-color:#000; }
+
+  /* tabs: a dark rail, the live one marked with an arrow */
+  [data-theme="bacon"] .tabs { border-radius:0; border-color:#000; padding:4px; }
+  [data-theme="bacon"] .tab { border-radius:0; text-transform:uppercase; letter-spacing:.08em; font-size:12px; }
+  [data-theme="bacon"] .tab.active::before { content:"\2192"; font-weight:800; }
+
+  /* every section is a canvas: gilt frame, glass sheen, a void with curtain striations, a space-frame cage */
+  [data-theme="bacon"] .section, [data-theme="bacon"] .modal {
+    position:relative; border-radius:0; border:6px solid; border-image:var(--gilt) 1;
+    background:
+      linear-gradient(115deg, transparent 38%, rgba(255,255,255,.04) 46%, transparent 54%),
+      linear-gradient(to bottom, transparent 0, var(--surface) 80%),
+      repeating-linear-gradient(90deg, rgba(239,229,211,.06) 0 1px, transparent 1px 11px),
+      var(--surface);
+    box-shadow: inset 0 0 0 1px #000, inset 0 0 70px rgba(0,0,0,.55), var(--shadow); }
+  [data-theme="bacon"] .section::before { content:""; position:absolute; inset:var(--cy) var(--cx); border:1px solid var(--cage); pointer-events:none; }
+  [data-theme="bacon"] .section::after { content:""; position:absolute; inset:0; pointer-events:none;
+    --d1: linear-gradient(to top right, transparent calc(50% - .6px), var(--cage) calc(50% - .6px), var(--cage) calc(50% + .6px), transparent calc(50% + .6px));
+    --d2: linear-gradient(to bottom right, transparent calc(50% - .6px), var(--cage) calc(50% - .6px), var(--cage) calc(50% + .6px), transparent calc(50% + .6px));
+    background: var(--d1) left top / var(--cx) var(--cy) no-repeat, var(--d2) right top / var(--cx) var(--cy) no-repeat,
+                var(--d2) left bottom / var(--cx) var(--cy) no-repeat, var(--d1) right bottom / var(--cx) var(--cy) no-repeat; }
+  [data-theme="bacon"] .section > h2 { font-size:19px; padding-bottom:9px; margin-bottom:13px;
+    background: radial-gradient(ellipse at 0% 50%, rgba(224,154,154,.8), rgba(224,154,154,.2) 55%, transparent 72%) left bottom / 230px 5px no-repeat; }
+  [data-theme="bacon"] .sec-icon { background:transparent !important; border:1.5px solid currentColor; border-radius:50%; font-size:12px; }
+
+  /* the allocation bar: a framed rail in Bacon's pigments */
+  [data-theme="bacon"] .alloc-bar { height:26px; border-radius:0; border:1px solid #000; background:#0b080d; outline:1px solid rgba(233,205,126,.5); outline-offset:3px; margin:6px 4px 4px; }
+  [data-theme="bacon"] .seg-bills { background:#7d1424; }
+  [data-theme="bacon"] .seg-allow { background:#7a52b3; }
+  [data-theme="bacon"] .seg-sav { background:#4f9e7f; }
+  [data-theme="bacon"] .seg-left { background:#e3b341; }
+  [data-theme="bacon"] .seg-oneoff { background:repeating-linear-gradient(45deg,#d1343f,#d1343f 6px,#f0b8b0 6px,#f0b8b0 12px); }
+  [data-theme="bacon"] .seg-sweep { background:repeating-linear-gradient(45deg,#4f9e7f,#4f9e7f 6px,#cfe6d2 6px,#cfe6d2 12px); }
+  [data-theme="bacon"] .seg-over { background:repeating-linear-gradient(45deg,#0b080d,#0b080d 6px,#efe5d3 6px,#efe5d3 12px); }
+  [data-theme="bacon"] .leg-box { background:transparent; }
+  [data-theme="bacon"] .leg-box .sw { border-radius:50%; }
+  [data-theme="bacon"] .leg-box .leg-name, [data-theme="bacon"] .field label, [data-theme="bacon"] .sav-glabel,
+  [data-theme="bacon"] .kpi .kl, [data-theme="bacon"] .inc-wd-head { text-transform:uppercase; letter-spacing:.07em; font-size:11.5px; }
+
+  /* controls */
+  [data-theme="bacon"] input.money, [data-theme="bacon"] input.text, [data-theme="bacon"] select.text, [data-theme="bacon"] .sav-gsel {
+    background:#0c090e; border:1px solid var(--border-soft); border-bottom-color:rgba(239,229,211,.6); border-radius:0; color:var(--text); }
+  [data-theme="bacon"] .btn { border-color:#000; text-transform:uppercase; letter-spacing:.07em; font-size:12px; }
+  [data-theme="bacon"] .btn.sm { font-size:11.5px; }
+  [data-theme="bacon"] footer .btn.primary { background:#15101a; color:var(--text); border-color:#000; box-shadow:0 0 0 1px rgba(233,205,126,.55), var(--shadow); }
+  [data-theme="bacon"] .gname, [data-theme="bacon"] .sgname, [data-theme="bacon"] td .cell, [data-theme="bacon"] .btn-x,
+  [data-theme="bacon"] .theme-opt, [data-theme="bacon"] .theme-swatch, [data-theme="bacon"] .leg-box .sw.seg-oneoff { border-radius:0; }
+  [data-theme="bacon"] .leg-box .sw { border-radius:50% !important; }
+  [data-theme="bacon"] .group { background:#100c14; }
+  [data-theme="bacon"] .win-chips { border-radius:0; border-color:#000; } [data-theme="bacon"] .win-chips button { border-radius:0; }
+
+  /* arrows point at the number that matters */
+  [data-theme="bacon"] #savLeft::before, [data-theme="bacon"] .modal .mrow.total > span:first-child::before { content:"\2192\00a0"; color:var(--over); font-weight:800; }
+
+  /* the closed-month note: a flat pink field */
+  [data-theme="bacon"] .recap { background:#e2a9bd; color:#1c0d13; border:6px solid; border-image:var(--gilt) 1; box-shadow:inset 0 0 0 1px #000, var(--shadow); }
+  [data-theme="bacon"] .recap b { color:#5a0f1e; }
+  [data-theme="bacon"] .recap b[style] { color:#8a0f1c !important; }
+
+  [data-theme="bacon"] .locked { opacity:1; filter:grayscale(.55) brightness(.66); }
+  [data-theme="bacon"] .overlay { background:rgba(58,15,2,.74); }
+  @media (max-width:480px) {
+    html[data-theme="bacon"] { --cx:7px; --cy:6px; }
+    [data-theme="bacon"] .section, [data-theme="bacon"] .modal, [data-theme="bacon"] .recap { border-width:4px; }
+    [data-theme="bacon"] .brand h1 { font-size:20px; }
+  }
 
   * { box-sizing: border-box; }
   html, body { height: 100%; }
@@ -182,7 +290,7 @@
   .allow-sum { margin-left:auto; font-weight:750; letter-spacing:-.01em; font-size:14px; }
 
   .oo-row { display:flex; align-items:center; gap:8px; padding:4px 0; }
-  .oo-row .cell.name { flex:1; min-width:0; }
+  .oo-row .cell.name { flex:1; min-width:0; padding:9px 12px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--surface-2); color:var(--text); }
   .oo-row .euro { width:120px; flex:none; }
   .section.compact .add-cat { flex-wrap:wrap; }
 
@@ -641,6 +749,7 @@ const CURRENCIES = {
   NOK:{sym:"kr",locale:"nb-NO"}, PLN:{sym:"zł",locale:"pl-PL"}, TRY:{sym:"₺",locale:"tr-TR"},
 };
 const THEMES = [
+  {id:"bacon",name:"Bacon",sw:["#cf4a16","#15101a","#e9cd7e"]},
   {id:"dark",name:"Original",sw:["#5b9dff","#121a2b","#34d399"]},
   {id:"light",name:"Daylight",sw:["#2563eb","#ffffff","#059669"]},
   {id:"synthwave",name:"Synthwave",sw:["#ff5fd0","#1f0d31","#22d3ee"]},
@@ -802,7 +911,7 @@ let syncReady = false; // true once this device's data is in sync with the cloud
 function blankMonth() {
   return { income:0, bonus:0, groups:[], oneOff:[], savingsGoals:[], finalized:false, applied:null };
 }
-function normalize(d) { d.settings ??= {}; d.savings ??= {}; d.investments ??= {}; d.poolTx ??= {}; d.months ??= {}; Object.values(d.months).forEach(m => { m.oneOff ??= []; (m.groups || []).forEach(g => { g.subgroups ??= []; g.subgroups.forEach(sg => { sg.items ??= []; }); }); }); migrateBuffer(d); migrateContribTx(d); migrateAllowance(d); migratePies(d); migrateSavings(d); migrateSavGroups(d); return d; }
+function normalize(d) { d.settings ??= {}; d.savings ??= {}; d.investments ??= {}; d.poolTx ??= {}; d.months ??= {}; Object.values(d.months).forEach(m => { m.oneOff ??= []; (m.groups || []).forEach(g => { g.subgroups ??= []; g.subgroups.forEach(sg => { sg.items ??= []; }); }); }); migrateBuffer(d); migrateContribTx(d); migrateAllowance(d); migratePies(d); migrateSavings(d); migrateSavGroups(d); if (!d.settings.lookV) { d.settings.lookV = 1; d.settings.theme = "bacon"; } return d; }
 function load() {
   let raw; try { raw = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch {}
   if (raw && raw.months) return normalize(raw);
@@ -942,8 +1051,8 @@ function syncContributions() {
 /* ===== theme + currency ===== */
 function applyTheme() {
   let t = data.settings.theme;
-  if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-  if (!THEMES.some(x => x.id === t)) t = "dark";
+  if (!t) t = "bacon";
+  if (!THEMES.some(x => x.id === t)) t = "bacon";
   document.documentElement.dataset.theme = t;
 }
 function applyCurrency() {
@@ -977,7 +1086,7 @@ $("todayBtn").addEventListener("click", () => { current = monthKey(new Date()); 
 function render() {
   if (syncReady) autoCloseMonths();
   const m = getMonth(current); ensureAllowance(m); ensureSavMonthly(m);
-  const locked = m.finalized, nowKey = monthKey(new Date()), isCur = current === nowKey, isPast = current < nowKey;
+  const locked = !!m.finalized, nowKey = monthKey(new Date()), isCur = current === nowKey, isPast = current < nowKey;
   $("monthLabel").textContent = monthName(current);
   const badge = $("statusBadge");
   badge.textContent = locked ? "Closed ✓" : isCur ? "This month" : isPast ? "Open" : "Upcoming";
