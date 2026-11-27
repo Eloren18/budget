@@ -574,6 +574,7 @@
         <span class="euro"><input class="money" type="number" id="allowanceInput" min="0" step="0.01" placeholder="150.00" aria-label="Allowance per week"></span>
         <span class="allow-sum" id="allowSum"></span>
       </div>
+      <div class="hint" id="allowNote"></div>
     </div>
 
     <div class="section compact" id="savingsLineSection">
@@ -837,6 +838,8 @@ function migrateContribTx(d) {
 }
 // One-time migration to the weekly-allowance model: €150 every Monday by default; the allowance lands in the old
 // groceries account; months from the switch-over onward close themselves. Months already closed keep their old budget.
+// One-time: levelling starts with December 2026 — the first month after the change, and a 4-Monday month, so the buffer fills before it is drawn on.
+function migrateLevel(d) { if (!d.settings.levelFrom) d.settings.levelFrom = "2026-12"; }
 function migrateAllowance(d) {
   const s = d.settings;
   if (s.weeklyAllowance == null) s.weeklyAllowance = 150;
@@ -942,7 +945,7 @@ let syncReady = false; // true once this device's data is in sync with the cloud
 function blankMonth() {
   return { income:0, bonus:0, groups:[], oneOff:[], savingsGoals:[], finalized:false, applied:null };
 }
-function normalize(d) { d.settings ??= {}; d.savings ??= {}; d.investments ??= {}; d.poolTx ??= {}; d.months ??= {}; Object.values(d.months).forEach(m => { m.oneOff ??= []; (m.groups || []).forEach(g => { g.subgroups ??= []; g.subgroups.forEach(sg => { sg.items ??= []; }); }); }); migrateBuffer(d); migrateContribTx(d); migrateAllowance(d); migratePies(d); migrateSavings(d); migrateSavGroups(d); if (!d.settings.lookV) { d.settings.lookV = 1; d.settings.theme = "bacon"; } return d; }
+function normalize(d) { d.settings ??= {}; d.savings ??= {}; d.investments ??= {}; d.poolTx ??= {}; d.months ??= {}; Object.values(d.months).forEach(m => { m.oneOff ??= []; (m.groups || []).forEach(g => { g.subgroups ??= []; g.subgroups.forEach(sg => { sg.items ??= []; }); }); }); migrateBuffer(d); migrateContribTx(d); migrateAllowance(d); migratePies(d); migrateSavings(d); migrateSavGroups(d); migrateLevel(d); if (!d.settings.lookV) { d.settings.lookV = 1; d.settings.theme = "bacon"; } return d; }
 function load() {
   let raw; try { raw = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch {}
   if (raw && raw.months) return normalize(raw);
@@ -1018,8 +1021,34 @@ const discretionary = m => { const k = mkeyOf(m);
 const isLegacySpend = m => m.allowance == null && !!m.finalized;
 function ensureAllowance(m) { if (m.allowance == null && !m.finalized) m.allowance = num((data.settings && data.settings.weeklyAllowance) ?? 150); }
 const weeklyAllowance = m => isLegacySpend(m) ? 0 : num(m.allowance ?? (data.settings && data.settings.weeklyAllowance) ?? 150);
-// The month's spending money = allowance × number of transfer days (4 or 5 Mondays). Legacy months: groceries + out-of-pocket.
-const spendBudget = m => isLegacySpend(m) ? num(m.grocAmt) + num(m.oopAmt) : weeklyAllowance(m) * allowanceDays(mkeyOf(m)).length;
+/* Levelled allowance (months from settings.levelFrom on). The allowance still leaves Main on every transfer day, but each
+   month is CHARGED the same amount: weekly × (transfer days in that year ÷ 12) — €150 a week = €650 a month in a 52-Monday year.
+   A 4-Monday month pays out less than its charge and the difference stays in Main as the buffer; a 5-Monday month pays out
+   more and the buffer covers the gap. Every calendar year nets to zero, so the buffer is a fact of the calendar, not a carryover:
+   nothing a month leaves or lacks moves to the next one. */
+const levelEra = k => !!(data.settings && data.settings.levelFrom) && k >= data.settings.levelFrom;
+const _yearDays = {};
+const allowanceDaysInYear = y => { const id = y + ":" + allowanceWeekday(); if (_yearDays[id] == null) { let n = 0; for (let mo = 1; mo <= 12; mo++) n += allowanceDays(y + "-" + String(mo).padStart(2, "0")).length; _yearDays[id] = n; } return _yearDays[id]; };
+const cents = v => Math.round(v * 100) / 100;
+const levelMonthly = (wk, k) => cents(wk * allowanceDaysInYear(+k.slice(0, 4)) / 12);
+// What actually leaves Main on the transfer days of this month (4 or 5 Mondays).
+const allowancePaid = m => isLegacySpend(m) ? 0 : weeklyAllowance(m) * allowanceDays(mkeyOf(m)).length;
+// The month's spending money as the budget counts it: the levelled charge, or (before levelling) allowance × transfer days. Legacy months: groceries + out-of-pocket.
+const spendBudget = m => { if (isLegacySpend(m)) return num(m.grocAmt) + num(m.oopAmt); const k = mkeyOf(m); return levelEra(k) ? levelMonthly(weeklyAllowance(m), k) : weeklyAllowance(m) * allowanceDays(k).length; };
+// The buffer at the END of month k: every month's charge minus what it paid out, summed over the calendar since levelling began.
+function allowanceBuffer(k) {
+  const from = data.settings && data.settings.levelFrom; if (!from || k < from) return 0;
+  const first = Object.keys(data.months).sort()[0] || k;
+  let j = from > first ? from : first, [y, mo] = j.split("-").map(Number), bal = 0, guard = 0;
+  let wk = num((data.settings && data.settings.weeklyAllowance) ?? 150);
+  while (j <= k && guard++ < 600) {
+    const mm = data.months[j];
+    if (mm) wk = weeklyAllowance(mm); // a month that was never opened keeps the amount of the one before it
+    if (!(mm && isLegacySpend(mm))) bal += wk * allowanceDaysInYear(y) / 12 - wk * allowanceDays(j).length; // unrounded, so a year ends on exactly zero
+    mo += 1; if (mo > 12) { mo = 1; y += 1; } j = y + "-" + String(mo).padStart(2, "0");
+  }
+  return cents(bal);
+}
 // Left in Main at the end of the month (+) or short (−). The allowance counts as spent, so this is the month's net.
 const leftInMain = m => discretionary(m) - spendBudget(m);
 
@@ -1208,7 +1237,16 @@ function renderAllowanceCard(m) {
   const el = $("allowanceInput"), wk = weeklyAllowance(m), n = legacy ? 0 : allowanceDays(k).length;
   if (document.activeElement !== el) el.value = wk ? wk : "";
   el.disabled = legacy || !!m.finalized;
-  $("allowSum").innerHTML = legacy ? `= <b>${eur(budget)}</b> this month` : `× ${n} = <b>${eur(budget)}</b> this month`;
+  const level = !legacy && levelEra(k);
+  $("allowSum").innerHTML = legacy ? `= <b>${eur(budget)}</b> this month` : level ? `a week = <b>${eur(budget)}</b> every month` : `× ${n} = <b>${eur(budget)}</b> this month`;
+  let note = "";
+  if (level) {
+    const paid = allowancePaid(m), diff = cents(budget - paid), buf = allowanceBuffer(k);
+    const days = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"][allowanceWeekday()];
+    const part = diff > 0.005 ? `<b>${eur(diff)}</b> stays behind as buffer` : diff < -0.005 ? `<b>${eur(-diff)}</b> of it comes from the buffer` : "exactly the monthly amount";
+    note = `${n} ${days} this month: <b>${eur(paid)}</b> goes out, ${part}. Buffer after this month: <b${buf < -0.005 ? ' style="color:var(--over)"' : ""}>${buf < -0.005 ? "− " + eur(-buf) : eur(buf)}</b>.`;
+  }
+  $("allowNote").innerHTML = note; $("allowNote").style.display = note ? "" : "none";
 }
 function liveRecalc() {
   const m = getMonth(current);
@@ -1265,7 +1303,7 @@ function renderAllocation(m) {
   const n = legacy ? 0 : allowanceDays(k).length, wk = weeklyAllowance(m);
   $("allocLegend").innerHTML =
     cats.map(c => box(esc(cap(c.name)), c.val, "seg-bills")).join("") +
-    box(legacy ? "Spending money" : `Allowance · ${n} × ${eur(wk)}`, budget, "seg-allow") +
+    box(legacy ? "Spending money" : levelEra(k) ? `Allowance · ${eur(wk)} a week, levelled` : `Allowance · ${n} × ${eur(wk)}`, budget, "seg-allow") +
     box("Savings", sav, "seg-sav") +
     (ooTot > 0.005 ? box("One-off", ooTot, "seg-oneoff") : "") +
     (extra > 0.005 ? box("Extra saved", extra, "seg-sweep") : "") +
@@ -1551,7 +1589,7 @@ function updateModalSummary() {
     ${newM > 0 ? `<div class="mrow"><span>New money</span><span class="num">+ ${eur(newM)}</span></div>` : ""}
     <div class="mrow"><span>Bills + one-offs</span><span class="num">− ${eur(exp)}</span></div>
     <div class="mrow"><span>Savings${extra > 0.005 ? ` <span class="hint">(${eur(sav)} automatic + ${eur(extra)} extra)</span>` : ""}</span><span class="num">${sav + extra >= 0 ? "−" : "+"} ${eur(Math.abs(sav + extra))}</span></div>
-    <div class="mrow"><span>${isLegacySpend(m) ? "Spending money" : `Weekly allowance <span class="hint">(${n} × ${eur(weeklyAllowance(m))})</span>`}</span><span class="num">− ${eur(allow)}</span></div>
+    <div class="mrow"><span>${isLegacySpend(m) ? "Spending money" : `Weekly allowance <span class="hint">(${levelEra(k) ? `${eur(weeklyAllowance(m))} a week, levelled` : `${n} × ${eur(weeklyAllowance(m))}`})</span>`}</span><span class="num">− ${eur(allow)}</span></div>
     <div class="mrow total"><span>${net >= 0 ? "Left in Main" : "Short in Main"}</span><span class="num" style="color:${net>=0?"var(--save)":"var(--over)"}">${net>=0?"+":"−"} ${eur(Math.abs(net))}</span></div>`;
 }
 $("mBonus").addEventListener("input", updateModalSummary);

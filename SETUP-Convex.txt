@@ -1,6 +1,6 @@
 ==========================================================
   BUDGET APP — HOW IT WORKS, WHERE IT LIVES, HOW TO UPDATE
-  (last updated 2026-08-30)
+  (last updated 2026-11-27)
 ==========================================================
 
 ----------------------------------------------------------
@@ -20,7 +20,17 @@ WEEKLY ALLOWANCE
   A fixed amount (default EUR 150) leaves your main account every Monday
   and is ALL your day-to-day money. It counts as spent - nothing to track.
   Change the amount on the Budget tab; it applies to that month and every
-  later open month. A 5-Monday month costs one extra allowance.
+  later open month.
+
+  LEVELLED (from December 2026): some months have 4 Mondays, some 5, but
+  the budget charges every month the same amount - the weekly allowance
+  x the Mondays in that year / 12 (EUR 150 a week = EUR 650 a month).
+  A 4-Monday month pays out EUR 600, so EUR 50 stays behind in the main
+  account as the buffer; a 5-Monday month pays out EUR 750 and takes
+  EUR 100 from that buffer. Over a calendar year it comes out even. The
+  Weekly allowance box shows what goes out this month and where the
+  buffer stands. The buffer is money to leave in the main account - it
+  is not part of "left to save".
 
 SAVINGS
   One automatic amount goes to savings on the 1st of every month - set
