@@ -19,12 +19,14 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+# Two jobs on purpose. The deploy step looks the uploaded site up by name, and
+# when it ran in the same job straight after the upload it sometimes asked
+# before GitHub had listed the artifact ("No artifacts named github-pages were
+# found"), failing the run although the upload had worked. A separate deploy
+# job starts a little later, and it tries once more if the first look fails.
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -38,6 +40,23 @@ jobs:
           # Publish the whole repo root (matches the old branch-based deploy).
           path: "."
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+
+      - name: Wait before trying again
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy to GitHub Pages (second try)
+        id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
