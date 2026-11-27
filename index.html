@@ -174,7 +174,6 @@
   .seg-oneoff { background:repeating-linear-gradient(45deg,#dc2626,#dc2626 6px,#ffffff55 6px,#ffffff55 12px); }
   .seg-left { background:#eab308; }
   .seg-sweep { background:repeating-linear-gradient(45deg,var(--save),var(--save) 6px,#ffffff44 6px,#ffffff44 12px); }
-  .seg-carry { background:repeating-linear-gradient(45deg,var(--faint),var(--faint) 6px,#ffffff33 6px,#ffffff33 12px); }
   .allow-field { flex-wrap:wrap; gap:8px; }
   .allow-field select { width:auto; min-width:120px; }
   .section.compact { padding-top:14px; padding-bottom:14px; }
@@ -869,15 +868,10 @@ const txIn = (x, mkey) => String(x.d).slice(0, 7) === mkey;
 const pulledToMain = mkey => { let s = 0; const px = data.poolTx || {}; for (const n in px) (px[n] || []).forEach(x => { if (x.t === "withdraw" && x.dest !== "direct" && txIn(x, mkey)) s += -num(x.a); }); return s; };
 const investedFromMain = mkey => { let s = 0; const px = data.poolTx || {}; for (const n in px) (px[n] || []).forEach(x => { if (x.t === "deposit" && (x.from === "main" || x.sweep) && txIn(x, mkey)) s += num(x.a); }); return s; };
 const newMoneyToMain = mkey => { const m = data.months[mkey]; return (m && m.covDeposits || []).reduce((s, x) => s + num(x.a), 0); };
-// Key of the previous calendar month, e.g. "2026-08" -> "2026-07".
-const prevKey = k => { const [y,mo] = k.split("-").map(Number); return monthKey(new Date(y, mo-2, 1)); };
-// One month-to-month carryover: the previous closed month's net (+left in Main / −shortfall).
-const carryIn = k => { const p = data.months[prevKey(k)]; return (p && p.finalized && p.applied) ? num(p.applied.carryover) : 0; };
-// What Main has left after bills & standard investments, BEFORE the weekly allowance:
-// income + bonus + carried-in + pulled from pools + new money − bills − investments − extra invested from Main.
+// What Main has left after bills & savings, BEFORE the weekly allowance. Every month stands on its own — nothing carries over.
 const discretionary = m => { const k = mkeyOf(m);
-  if (savEra(k)) return num(m.income) + num(m.bonus) + carryIn(k) + newMoneyToMain(k) - expensesEff(m) - savMonthlyOf(m) - savExtraNet(k);
-  return num(m.income) + num(m.bonus) + carryIn(k) + pulledToMain(k) + newMoneyToMain(k) - expensesEff(m) - savingsPlanned(m) - investedFromMain(k);
+  if (savEra(k)) return num(m.income) + num(m.bonus) + newMoneyToMain(k) - expensesEff(m) - savMonthlyOf(m) - savExtraNet(k);
+  return num(m.income) + num(m.bonus) + pulledToMain(k) + newMoneyToMain(k) - expensesEff(m) - savingsPlanned(m) - investedFromMain(k);
 };
 // ----- weekly allowance -----
 // Months closed before the allowance model keep their frozen groceries + out-of-pocket budget.
@@ -886,7 +880,7 @@ function ensureAllowance(m) { if (m.allowance == null && !m.finalized) m.allowan
 const weeklyAllowance = m => isLegacySpend(m) ? 0 : num(m.allowance ?? (data.settings && data.settings.weeklyAllowance) ?? 150);
 // The month's spending money = allowance × number of transfer days (4 or 5 Mondays). Legacy months: groceries + out-of-pocket.
 const spendBudget = m => isLegacySpend(m) ? num(m.grocAmt) + num(m.oopAmt) : weeklyAllowance(m) * allowanceDays(mkeyOf(m)).length;
-// Left in Main at the end of the month (+) or short (−). The allowance counts as spent, so this is the month's net — it rolls into next month.
+// Left in Main at the end of the month (+) or short (−). The allowance counts as spent, so this is the month's net.
 const leftInMain = m => discretionary(m) - spendBudget(m);
 
 /* ===== accounts: which bank account each expense / pool draws from ===== */
@@ -1043,7 +1037,7 @@ function renderSavLine(m) {
   });
   renderSavExtras(m);
   const left = leftInMain(m);
-  $("savLeft").innerHTML = left >= -0.005 ? `left to save <b style="color:var(--save)">${eur(Math.max(0, left))}</b>` : `short <b style="color:var(--over)">${eur(-left)}</b> · rolls into next month`;
+  $("savLeft").innerHTML = left >= -0.005 ? `left to save <b style="color:var(--save)">${eur(Math.max(0, left))}</b>` : `short <b style="color:var(--over)">${eur(-left)}</b>`;
 }
 // Every extra move is adjustable in place until the month closes — amount, group, or gone.
 function renderSavExtras(m, force) {
@@ -1097,7 +1091,7 @@ function liveRecalc() {
   save();
 }
 function renderAllocation(m) {
-  const k = mkeyOf(m), ci = carryIn(k), legacy = isLegacySpend(m);
+  const k = mkeyOf(m), legacy = isLegacySpend(m);
   const exp = expensesEff(m), budget = spendBudget(m);
   const ooTot = oneOffTotal(m), bills = exp - ooTot;
   let sav, extra, pulledIn;
@@ -1108,22 +1102,21 @@ function renderAllocation(m) {
   } else {
     sav = savingsPlanned(m); extra = investedFromMain(k); pulledIn = pulledToMain(k);
   }
-  const moneyIn = num(m.income) + num(m.bonus) + pulledIn + newMoneyToMain(k) + Math.max(ci, 0);
-  const carried = Math.max(0, -ci);            // last month's deficit, shown in full
-  const totals = bills + ooTot + sav + extra + budget + carried;
-  const over = Math.max(0, totals - moneyIn);  // this month's overbudget — merges with the carried deficit into ONE number at close
+  const moneyIn = num(m.income) + num(m.bonus) + pulledIn + newMoneyToMain(k);
+  const totals = bills + ooTot + sav + extra + budget;
+  const over = Math.max(0, totals - moneyIn);  // this month's overbudget
   const left = Math.max(0, moneyIn - totals);  // unallocated
   const cats = m.groups.map(g => ({ name: g.name, val: groupTotal(g, true) })).filter(c => c.val > 0);
-  const drawn = { allow: budget, carry: carried, sav: sav, oo: ooTot, bills: bills, extra: extra };
+  const drawn = { allow: budget, sav: sav, oo: ooTot, bills: bills, extra: extra };
   let shave = over;
-  for (const key of ["allow", "carry", "sav", "oo", "bills", "extra"]) { const t = Math.min(drawn[key], shave); drawn[key] -= t; shave -= t; }
+  for (const key of ["allow", "sav", "oo", "bills", "extra"]) { const t = Math.min(drawn[key], shave); drawn[key] -= t; shave -= t; }
   const den = Math.max(moneyIn, totals, 1), pc = v => Math.max(0, v) / den * 100;
   const seg = (cls, v) => v > 0 ? `<span class="${cls}" style="width:${pc(v)}%"></span>` : "";
   const billsScale = bills > 0 ? drawn.bills / bills : 0;
   $("allocBar").innerHTML =
     cats.map(c => seg("seg-bills", c.val * billsScale)).join("") +
     seg("seg-allow", drawn.allow) + seg("seg-sav", drawn.sav) + seg("seg-oneoff", drawn.oo) +
-    seg("seg-carry", drawn.carry) + seg("seg-sweep", drawn.extra) +
+    seg("seg-sweep", drawn.extra) +
     seg("seg-left", left) + seg("seg-over", over);
   const box = (name, v, swClass, amtStyle) => `<div class="leg-box"><span class="sw ${swClass}"></span><span class="leg-name">${name}</span><span class="leg-amt"${amtStyle ? ` style="${amtStyle}"` : ""}>${eur(v)}</span></div>`;
   const cap = str => str ? str.charAt(0).toUpperCase() + str.slice(1) : str;
@@ -1133,9 +1126,7 @@ function renderAllocation(m) {
     box(legacy ? "Spending money" : `Allowance · ${n} × ${eur(wk)}`, budget, "seg-allow") +
     box("Savings", sav, "seg-sav") +
     (ooTot > 0.005 ? box("One-off", ooTot, "seg-oneoff") : "") +
-    (carried > 0.005 ? box("Last month's Deficit", carried, "seg-carry") : "") +
     (extra > 0.005 ? box("Extra saved", extra, "seg-sweep") : "") +
-    (ci > 0.005 ? box("Left over from last month", ci, "seg-sav") : "") +
     (left > 0.005 ? box("Unallocated", left, "seg-left") : "") +
     (over > 0.005 ? box("Overbudget spending", over, "seg-over", "color:var(--over)") : "");
 }
@@ -1143,9 +1134,8 @@ function renderRecap(m) {
   const r = $("recap");
   if (m.finalized && m.applied) {
     const k = mkeyOf(m);
-    const [ny, nm] = k.split("-").map(Number), nextName = monthName(monthKey(new Date(ny, nm, 1))).split(" ")[0];
-    const co = num(m.applied.carryover);
-    const carryTxt = co > 0.005 ? ` <b>${eur(co)}</b> was left and rolled into ${nextName}.` : co < -0.005 ? ` Main was <b style="color:var(--over)">${eur(-co)} short</b>; the deficit rolled into ${nextName}.` : ` The month ended exactly even.`;
+    const co = Math.round(leftInMain(m) * 100) / 100;
+    const carryTxt = co > 0.005 ? ` <b>${eur(co)}</b> was left.` : co < -0.005 ? ` Main was <b style="color:var(--over)">${eur(-co)} short</b>.` : ` The month ended exactly even.`;
     const invTxt = savEra(k) ? `<b>${eur(savMonthlyOf(m) + savExtraNet(k))}</b> was saved` : `<b>${eur(Object.values(m.applied.contributions || {}).reduce((t, v) => t + num(v), 0))}</b> went to your pools`;
     r.className = "recap show";
     r.innerHTML = `<span class="ic">✓</span><div>${m.autoClosed ? "Month closed automatically" : "Month closed"} — ${invTxt}.${carryTxt}</div>`;
@@ -1406,23 +1396,21 @@ function openFinalize(m) {
 }
 function updateModalSummary() {
   const m = getMonth(current), k = mkeyOf(m);
-  const bonus = num($("mBonus").value), exp = expensesEff(m), oo = oneOffTotal(m), ci = carryIn(k), newM = newMoneyToMain(k), allow = spendBudget(m);
+  const bonus = num($("mBonus").value), exp = expensesEff(m), oo = oneOffTotal(m), newM = newMoneyToMain(k), allow = spendBudget(m);
   let sav, extra, pulled;
   if (savEra(k)) { sav = savMonthlyOf(m); extra = savExtraNet(k); pulled = 0; }
   else { sav = savingsPlanned(m); extra = investedFromMain(k); pulled = pulledToMain(k); }
-  const [ny, nm] = current.split("-").map(Number), nextName = monthName(monthKey(new Date(ny, nm, 1))).split(" ")[0];
-  const net = num(m.income) + bonus + ci + pulled + newM - exp - sav - extra - allow;
+  const net = num(m.income) + bonus + pulled + newM - exp - sav - extra - allow;
   const n = isLegacySpend(m) ? 0 : allowanceDays(k).length;
   $("modalSummary").innerHTML = `
     <div class="mrow"><span>Income</span><span class="num">${eur(m.income)}</span></div>
     <div class="mrow"><span>Bonus / gifts</span><span class="num">+ ${eur(bonus)}</span></div>
-    ${ci !== 0 ? `<div class="mrow"><span>Carried in from ${monthName(prevKey(k)).split(" ")[0]}</span><span class="num" style="color:${ci>0?"var(--save)":"var(--over)"}">${ci>0?"+":"−"} ${eur(Math.abs(ci))}</span></div>` : ""}
     ${pulled > 0 ? `<div class="mrow"><span>Taken out of pools</span><span class="num">+ ${eur(pulled)}</span></div>` : ""}
     ${newM > 0 ? `<div class="mrow"><span>New money</span><span class="num">+ ${eur(newM)}</span></div>` : ""}
     <div class="mrow"><span>Bills + one-offs</span><span class="num">− ${eur(exp)}</span></div>
     <div class="mrow"><span>Savings${extra > 0.005 ? ` <span class="hint">(${eur(sav)} automatic + ${eur(extra)} extra)</span>` : ""}</span><span class="num">${sav + extra >= 0 ? "−" : "+"} ${eur(Math.abs(sav + extra))}</span></div>
     <div class="mrow"><span>${isLegacySpend(m) ? "Spending money" : `Weekly allowance <span class="hint">(${n} × ${eur(weeklyAllowance(m))})</span>`}</span><span class="num">− ${eur(allow)}</span></div>
-    <div class="mrow total"><span>${net >= 0 ? "Left in Main" : "Short in Main"} → rolls into ${nextName}</span><span class="num" style="color:${net>=0?"var(--save)":"var(--over)"}">${net>=0?"+":"−"} ${eur(Math.abs(net))}</span></div>`;
+    <div class="mrow total"><span>${net >= 0 ? "Left in Main" : "Short in Main"}</span><span class="num" style="color:${net>=0?"var(--save)":"var(--over)"}">${net>=0?"+":"−"} ${eur(Math.abs(net))}</span></div>`;
 }
 $("mBonus").addEventListener("input", updateModalSummary);
 $("modalCancel").addEventListener("click", () => overlay.classList.remove("show"));
@@ -1434,19 +1422,17 @@ $("modalConfirm").addEventListener("click", () => {
   overlay.classList.remove("show");
   render();
 });
-// Close a month: freeze its pool transfers and roll what's left in Main (or the shortfall) into the next month.
+// Close a month: lock it. Nothing rolls into the next month.
 function applyFinalize(m, k) {
   if (m.finalized) return;
   k = k || mkeyOf(m);
   let snapshot;
   if (savEra(k)) {
     snapshot = { contributions: {} };
-    snapshot.carryover = Math.round(leftInMain(m) * 100) / 100;
   } else {
     (m.savingsGoals || []).forEach(g => setContribution(g.name, k, num(g.planned)));
     snapshot = { contributions: {} };
     (m.savingsGoals || []).forEach(g => { snapshot.contributions[g.name] = monthTarget(g.name, k); });
-    snapshot.carryover = Math.round(leftInMain(m) * 100) / 100;
   }
   m.finalized = true; m.reopened = false; m.applied = snapshot;
   recomputeSavings();

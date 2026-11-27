@@ -10,11 +10,11 @@ One equation runs each month:
 
    money in  -  goes out  =  left in your main account
 
-   money in  = income + bonus + anything left over from last month
-               + "new money" (refunds, gifts)
+   money in  = income + bonus + "new money" (refunds, gifts)
    goes out  = bills + one-offs + savings (automatic + extras)
                + the weekly allowance
-               (+ a deficit carried over from last month)
+
+   Every month stands on its own: nothing carries over to the next.
 
 WEEKLY ALLOWANCE
   A fixed amount (default EUR 150) leaves your main account every Monday
@@ -29,14 +29,15 @@ SAVINGS
   tracks: saved money simply left the budget.
 
 MONTHS CLOSE THEMSELVES
-  Once a month is over it closes automatically: whatever is left in
-  Main (or the deficit) rolls into the next month as ONE number. A
-  re-opened past month stays open until you close it by hand.
+  Once a month is over it closes automatically and is locked. What was
+  left (or short) is shown on that month only - it does not roll into
+  the next one. A re-opened past month stays open until you close it
+  by hand.
 
 THE ALLOCATION BAR (Budget tab)
   Fixed order and colours: bills (dark red) - allowance (purple) -
-  savings (light green) - one-offs (striped red) - last month deficit
-  (striped grey) - extra saved (striped green) - unallocated (yellow)
+  savings (light green) - one-offs (striped red) - extra saved
+  (striped green) - unallocated (yellow)
   or overbudget spending (striped black). It always sums to 100% of
   the larger of money-in and commitments.
 
