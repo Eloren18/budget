@@ -9,7 +9,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://esm.sh https://cdn.jsdelivr.net https://esm.run https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://*.convex.cloud wss://*.convex.cloud http://localhost:* ws://localhost:* https://esm.sh https://cdn.jsdelivr.net https://esm.run https://unpkg.com; base-uri 'self'; object-src 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23cf4a16'/%3E%3Crect x='2' y='2' width='20' height='20' fill='%2315101a'/%3E%3Cpath d='M5 8.5A2 2 0 0 1 7 6.5h9a2 2 0 0 1 2 2V9h.5a1 1 0 0 1 1 1v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8.5Z' fill='none' stroke='%23f0702c' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='13' r='1.3' fill='%23f0702c'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#d8521a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23d8521a'/%3E%3Crect x='2' y='2' width='20' height='20' fill='%2315101a'/%3E%3Cpath d='M5 8.5A2 2 0 0 1 7 6.5h9a2 2 0 0 1 2 2V9h.5a1 1 0 0 1 1 1v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8.5Z' fill='none' stroke='%23f0702c' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='13' r='1.3' fill='%23f0702c'/%3E%3C/svg%3E">
 <title>Budget</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,10 +103,10 @@
      a flesh-pink smear under each title, isolating rings and small arrows. ===== */
   html[data-theme="bacon"] {
     --font:"Archivo","Inter",system-ui,sans-serif;
-    --bg:#cf4a16;
+    --bg:#d8521a;
     --bg-grad: repeating-linear-gradient(0deg, rgba(0,0,0,.035) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px);
-    --surface:#15101a; --surface-2:#1f1724; --elevated:#271d2d; --text:#efe5d3; --muted:#b9a995; --faint:#857567;
-    --border:#5a4a55; --border-soft:#33283a; --primary:#f0702c; --primary-ink:#160d08;
+    --surface:#15101a; --surface-2:#1f1724; --elevated:#271d2d; --text:#efe5d3; --muted:#b9a995; --faint:#8f7f72;
+    --border:#776473; --border-soft:#33283a; --primary:#f0702c; --primary-ink:#160d08;
     --save:#8fc48a; --save-soft:rgba(143,196,138,.16); --spend:#c3a0e6; --spend-soft:rgba(195,160,230,.16);
     --expense:#e09a9a; --expense-soft:rgba(224,154,154,.18); --over:#ff5a5f; --warn:#e3b341;
     --radius:0px; --radius-sm:0px;
@@ -126,9 +127,9 @@
   }
 
   /* header sits directly on the orange */
-  [data-theme="bacon"] .brand h1 { color:#160b06; font-size:24px; }
-  [data-theme="bacon"] .brand p { color:#3d1606; }
-  [data-theme="bacon"] .toolbar > .icon-btn { color:#1a0d07; }
+  [data-theme="bacon"] .brand h1 { color:#150a05; font-size:24px; }
+  [data-theme="bacon"] .brand p { color:#150a05; font-weight:500; }
+  [data-theme="bacon"] .toolbar > .icon-btn { color:#150a05; }
   [data-theme="bacon"] .logo { background:#15101a; color:var(--primary); border-radius:0; border:2px solid #e3c877; box-shadow:inset 0 0 0 1px #000, var(--shadow); }
   [data-theme="bacon"] h1, [data-theme="bacon"] .section > h2, [data-theme="bacon"] .modal h3,
   [data-theme="bacon"] .kpi .kv, [data-theme="bacon"] .month-label, [data-theme="bacon"] .save-more .tval {
@@ -136,13 +137,13 @@
   [data-theme="bacon"] .month-label { font-size:15.5px; }
   [data-theme="bacon"] .seg, [data-theme="bacon"] .chip { border-color:#000; }
   [data-theme="bacon"] .seg { box-shadow:0 0 0 1px rgba(233,205,126,.55), var(--shadow); }
-  [data-theme="bacon"] .badge { background:#15101a; border-color:#000; border-radius:0; text-transform:uppercase; letter-spacing:.08em; font-size:10.5px; }
+  [data-theme="bacon"] .badge { background:#15101a; border-color:#000; border-radius:0; text-transform:uppercase; letter-spacing:.06em; font-size:12px; }
   [data-theme="bacon"] .badge.done { background:#15101a; color:var(--save); border-color:#000; }
 
   /* tabs: a dark rail, the live one marked with an arrow */
   [data-theme="bacon"] .tabs { border-radius:0; border-color:#000; padding:4px; }
-  [data-theme="bacon"] .tab { border-radius:0; text-transform:uppercase; letter-spacing:.08em; font-size:12px; }
-  [data-theme="bacon"] .tab.active::before { content:"\2192"; font-weight:800; }
+  [data-theme="bacon"] .tab { border-radius:0; text-transform:uppercase; letter-spacing:.08em; font-size:12.5px; }
+  [data-theme="bacon"] .tab.active::before { content:"\2192"; content:"\2192" / ""; font-weight:800; }
 
   /* every section is a canvas: gilt frame, glass sheen, a void with curtain striations, a space-frame cage */
   [data-theme="bacon"] .section, [data-theme="bacon"] .modal {
@@ -165,7 +166,8 @@
 
   /* the allocation bar: a framed rail in Bacon's pigments */
   [data-theme="bacon"] .alloc-bar { height:26px; border-radius:0; border:1px solid #000; background:#0b080d; outline:1px solid rgba(233,205,126,.5); outline-offset:3px; margin:6px 4px 4px; }
-  [data-theme="bacon"] .seg-bills { background:#7d1424; }
+  [data-theme="bacon"] .seg-bills { background:#c0243a; }
+  [data-theme="bacon"] .alloc-bar > span + span { box-shadow:inset 2px 0 0 #0b080d; }
   [data-theme="bacon"] .seg-allow { background:#7a52b3; }
   [data-theme="bacon"] .seg-sav { background:#4f9e7f; }
   [data-theme="bacon"] .seg-left { background:#e3b341; }
@@ -175,13 +177,14 @@
   [data-theme="bacon"] .leg-box { background:transparent; }
   [data-theme="bacon"] .leg-box .sw { border-radius:50%; }
   [data-theme="bacon"] .leg-box .leg-name, [data-theme="bacon"] .field label, [data-theme="bacon"] .sav-glabel,
-  [data-theme="bacon"] .kpi .kl, [data-theme="bacon"] .inc-wd-head { text-transform:uppercase; letter-spacing:.07em; font-size:11.5px; }
+  [data-theme="bacon"] .kpi .kl, [data-theme="bacon"] .inc-wd-head { text-transform:uppercase; letter-spacing:.07em; font-size:12px; }
+  [data-theme="bacon"] th, [data-theme="bacon"] .subgroup table th { font-size:12px; }
 
   /* controls */
   [data-theme="bacon"] input.money, [data-theme="bacon"] input.text, [data-theme="bacon"] select.text, [data-theme="bacon"] .sav-gsel {
-    background:#0c090e; border:1px solid var(--border-soft); border-bottom-color:rgba(239,229,211,.6); border-radius:0; color:var(--text); }
-  [data-theme="bacon"] .btn { border-color:#000; text-transform:uppercase; letter-spacing:.07em; font-size:12px; }
-  [data-theme="bacon"] .btn.sm { font-size:11.5px; }
+    background:#0c090e; border:1px solid var(--border); border-bottom-color:rgba(239,229,211,.7); border-radius:0; color:var(--text); }
+  [data-theme="bacon"] .btn { border-color:#000; text-transform:uppercase; letter-spacing:.07em; font-size:12.5px; }
+  [data-theme="bacon"] .btn.sm { font-size:12px; }
   [data-theme="bacon"] footer .btn.primary { background:#15101a; color:var(--text); border-color:#000; box-shadow:0 0 0 1px rgba(233,205,126,.55), var(--shadow); }
   [data-theme="bacon"] .gname, [data-theme="bacon"] .sgname, [data-theme="bacon"] td .cell, [data-theme="bacon"] .btn-x,
   [data-theme="bacon"] .theme-opt, [data-theme="bacon"] .theme-swatch, [data-theme="bacon"] .leg-box .sw.seg-oneoff { border-radius:0; }
@@ -190,19 +193,37 @@
   [data-theme="bacon"] .win-chips { border-radius:0; border-color:#000; } [data-theme="bacon"] .win-chips button { border-radius:0; }
 
   /* arrows point at the number that matters */
-  [data-theme="bacon"] #savLeft::before, [data-theme="bacon"] .modal .mrow.total > span:first-child::before { content:"\2192\00a0"; color:var(--over); font-weight:800; }
+  [data-theme="bacon"] #savLeft::before, [data-theme="bacon"] .modal .mrow.total > span:first-child::before { content:"\2192\00a0"; content:"\2192\00a0" / ""; color:var(--over); font-weight:800; }
 
   /* the closed-month note: a flat pink field */
   [data-theme="bacon"] .recap { background:#e2a9bd; color:#1c0d13; border:6px solid; border-image:var(--gilt) 1; box-shadow:inset 0 0 0 1px #000, var(--shadow); }
   [data-theme="bacon"] .recap b { color:#5a0f1e; }
   [data-theme="bacon"] .recap b[style] { color:#8a0f1c !important; }
 
-  [data-theme="bacon"] .locked { opacity:1; filter:grayscale(.55) brightness(.66); }
+  /* a closed month stays fully readable: the gilt frame turns to lead, fields lose their boxes, actions fade */
+  [data-theme="bacon"] .locked { opacity:1; filter:none; border-image:linear-gradient(135deg,#4d4a4f 0%,#aaa5a1 24%,#5d595e 50%,#bab4af 70%,#555157 100%) 1; }
+  [data-theme="bacon"] .section.locked input, [data-theme="bacon"] .section.locked select { background:transparent; border-color:transparent; border-bottom-color:var(--border-soft); }
+  [data-theme="bacon"] .locked :is(.btn, .btn-add, .btn-x, .drag-handle, .row-add, .add-sg, .add-cat) { opacity:.45; }
+  /* keyboard focus: a pale ring with a dark halo, visible on the orange ground and on the voids */
+  [data-theme="bacon"] :focus-visible { outline:2px solid #f6ecd2; outline-offset:2px; box-shadow:0 0 0 5px #0b080d; }
+  /* hierarchy: in-section actions are outlined, so the figures lead and solid orange marks only the live tab and a dialog's main action */
+  [data-theme="bacon"] .section .btn.sm.primary { background:transparent; color:var(--primary); border-color:var(--primary); box-shadow:none; }
+  [data-theme="bacon"] .section .btn.sm.primary:hover { background:var(--primary); color:var(--primary-ink); filter:none; }
+  /* affordance: values you can type over sit on a ledger line */
+  [data-theme="bacon"] .gname, [data-theme="bacon"] .sgname, [data-theme="bacon"] td .cell { border-bottom-color:var(--border); }
+  /* one icon language: line glyphs in rings, no colour emoji */
+  [data-theme="bacon"] .emo { display:none; }
+  [data-theme="bacon"] .sec-icon[data-g] { font-size:0; }
+  [data-theme="bacon"] .sec-icon[data-g]::before { content:attr(data-g); content:attr(data-g) / ""; font-size:12px; }
+
   [data-theme="bacon"] .overlay { background:rgba(58,15,2,.74); }
   @media (max-width:480px) {
     html[data-theme="bacon"] { --cx:7px; --cy:6px; }
     [data-theme="bacon"] .section, [data-theme="bacon"] .modal, [data-theme="bacon"] .recap { border-width:4px; }
     [data-theme="bacon"] .brand h1 { font-size:20px; }
+    /* small screens: drop the cage and give the width back to the content */
+    [data-theme="bacon"] .section::before, [data-theme="bacon"] .section::after { display:none; }
+    [data-theme="bacon"] .section { padding-left:10px; padding-right:10px; }
   }
 
   * { box-sizing: border-box; }
@@ -344,7 +365,7 @@
   .subgroup.collapsed .sgbody { max-height:0 !important; opacity:0; }
   .subgroup table th { font-size:10px; }
   .add-sg { display:flex; gap:8px; padding:4px 14px 12px; }
-  .add-sg input { flex:1; }
+  .add-sg input { flex:1; min-width:0; }
   /* drag-to-move expense items */
   .name-wrap { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
   .name-wrap .cell { flex:1; min-width:90px; }
@@ -371,9 +392,9 @@
   .delta { font-weight:600; font-size:13px; display:inline-flex; gap:3px; align-items:center; }
   .delta.over { color:var(--over); } .delta.under { color:var(--save); }
   .row-add { display:flex; gap:8px; padding:10px 14px 12px; }
-  .row-add input { flex:1; }
+  .row-add input { flex:1; min-width:0; }
   .btn-add { border:1px dashed var(--border); background:transparent; color:var(--muted); border-radius:var(--radius-sm);
-    padding:9px 14px; cursor:pointer; font-weight:600; transition:all .15s; }
+    padding:9px 14px; cursor:pointer; font-weight:600; transition:all .15s; white-space:nowrap; }
   .btn-add:hover { color:var(--primary); border-color:var(--primary); }
   .add-cat { display:flex; gap:8px; margin-top:4px; }
   .add-cat input { flex:1; }
@@ -493,6 +514,16 @@
     .win-chips button { padding:5px 9px; }
     footer .btn { flex:1 1 calc(50% - 5px); }
   }
+  /* touch: every control gets a finger-sized target; small glyph buttons grow an invisible hit area instead of taking table width */
+  @media (pointer:coarse) {
+    .icon-btn { width:40px; height:40px; }
+    .chip, .tab, .btn.sm, .btn-add, .win-chips button, .sav-gsel { min-height:40px; }
+    .btn { min-height:44px; }
+    .btn-x, .ghandle, .sg-handle, .drag-handle, .lnk-x { position:relative; }
+    .btn-x::after, .lnk-x::after { content:""; position:absolute; inset:-7px; }
+    .ghandle::after, .sg-handle::after { content:""; position:absolute; inset:-10px -9px; }
+    .drag-handle::after { content:""; position:absolute; inset:-13px -3px -13px -12px; }
+  }
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
 </style>
 </head>
@@ -522,8 +553,8 @@
   </header>
 
   <nav class="tabs" id="tabBar">
-    <button class="tab active" data-tab="budget">📋 Budget</button>
-    <button class="tab" data-tab="plan">🧮 Plan</button>
+    <button class="tab active" data-tab="budget"><span class="emo" aria-hidden="true">📋</span> Budget</button>
+    <button class="tab" data-tab="plan"><span class="emo" aria-hidden="true">🧮</span> Plan</button>
   </nav>
 
 
@@ -574,17 +605,17 @@
       <h2><span class="sec-icon" style="background:var(--expense-soft);color:var(--expense)">≡</span>Expense categories</h2>
       <div id="groupsContainer"></div>
       <div class="add-cat">
-        <input class="text" type="text" id="newGroup" placeholder="New category name…">
+        <input class="text" type="text" id="newGroup" placeholder="New category name…" aria-label="New category name">
         <button class="btn-add" id="addGroupBtn">+ Add category</button>
       </div>
     </div>
 
     <div class="section compact" id="oneOffSection">
-      <h2><span class="sec-icon" style="background:color-mix(in srgb,var(--over) 16%,transparent);color:var(--over)">⚡</span>One-off expenses <span class="hint" style="font-weight:500;font-size:12px">· this month only, not carried forward</span><span class="allow-sum" id="oneOffTotal"></span></h2>
+      <h2><span class="sec-icon" style="background:color-mix(in srgb,var(--over) 16%,transparent);color:var(--over)" data-g="↯">⚡</span>One-off expenses <span class="hint" style="font-weight:500;font-size:12px">· this month only, not carried forward</span><span class="allow-sum" id="oneOffTotal"></span></h2>
       <div id="oneOffContainer"></div>
       <div class="add-cat" style="margin-top:8px">
-        <input class="text" type="text" id="newOneOffName" placeholder="What was it?" style="flex:2">
-        <span class="euro"><input class="money" type="number" id="newOneOffAmt" min="0" step="0.01" placeholder="0.00"></span>
+        <input class="text" type="text" id="newOneOffName" placeholder="What was it?" aria-label="One-off expense name" style="flex:2">
+        <span class="euro"><input class="money" type="number" id="newOneOffAmt" min="0" step="0.01" placeholder="0.00" aria-label="One-off expense amount"></span>
         <button class="btn-add" id="addOneOffBtn">+ Add</button>
       </div>
     </div>
@@ -598,7 +629,7 @@
   <!-- ============ PLAN TAB ============ -->
   <div id="page-plan" class="page">
     <div class="section">
-      <h2><span class="sec-icon" style="background:color-mix(in srgb,var(--primary) 18%,transparent);color:var(--primary)">🎯</span>Savings target</h2>
+      <h2><span class="sec-icon" style="background:color-mix(in srgb,var(--primary) 18%,transparent);color:var(--primary)" data-g="◎">🎯</span>Savings target</h2>
       <div class="field"><label for="ptIncome">Monthly income</label><span class="euro"><input class="money" type="number" id="ptIncome" min="0" step="0.01" placeholder="2600"></span></div>
       <div class="field"><label>Save as</label><div class="win-chips" id="ptMode"><button class="on" data-pm="pct">% of income</button><button data-pm="amt">fixed amount</button></div></div>
       <div class="field" id="ptPctRow"><label for="ptPct">Save this % of income</label><input class="text" type="number" id="ptPct" min="0" max="100" step="1" value="20" style="width:110px;text-align:right">&nbsp;%</div>
@@ -607,17 +638,17 @@
     </div>
 
     <div class="section">
-      <h2><span class="sec-icon" style="background:var(--spend-soft);color:var(--spend)">💰</span>Projection · lump sum</h2>
+      <h2><span class="sec-icon" style="background:var(--spend-soft);color:var(--spend)" data-g="◆">💰</span>Projection · lump sum</h2>
       <div class="field"><label for="lsAmt">Lump sum invested</label><span class="euro"><input class="money" type="number" id="lsAmt" min="0" step="0.01" placeholder="10000"></span></div>
       <div class="field"><label for="lsRate">Yearly return</label><input class="text" type="number" id="lsRate" step="0.1" value="7" style="width:110px;text-align:right">&nbsp;%</div>
       <div class="field"><label for="lsDur">Time</label><input class="text" type="number" id="lsDur" min="0" step="1" value="10" style="width:110px;text-align:right">
-        <select class="text" id="lsUnit"><option value="years">years</option><option value="months">months</option></select></div>
+        <select class="text" id="lsUnit" aria-label="Time unit"><option value="years">years</option><option value="months">months</option></select></div>
       <div class="kpis" id="lsResult"></div>
       <div class="chartwrap" id="lsChart"></div>
     </div>
 
     <div class="section">
-      <h2><span class="sec-icon" style="background:var(--save-soft);color:var(--save)">📅</span>Projection · invest every month</h2>
+      <h2><span class="sec-icon" style="background:var(--save-soft);color:var(--save)" data-g="▦">📅</span>Projection · invest every month</h2>
       <div class="field"><label for="rcMonthly">Invested each month</label><span class="euro"><input class="money" type="number" id="rcMonthly" min="0" step="0.01" placeholder="300"></span></div>
       <div class="field"><label for="rcStart">Starting lump (optional)</label><span class="euro"><input class="money" type="number" id="rcStart" min="0" step="0.01" placeholder="0"></span></div>
       <div class="field"><label for="rcRate">Yearly return</label><input class="text" type="number" id="rcRate" step="0.1" value="7" style="width:110px;text-align:right">&nbsp;%</div>
@@ -630,7 +661,7 @@
 
 <!-- FINALIZE MODAL -->
 <div class="overlay" id="overlay">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Close month">
     <h3>Close <span id="modalMonth"></span></h3>
     <div class="field"><label for="mBonus">Bonus / gifts received</label><span class="euro"><input class="money" type="number" id="mBonus" min="0" step="0.01"></span></div>
     <div id="modalSummary"></div>
@@ -643,7 +674,7 @@
 
 <!-- COVER DEFICIT MODAL -->
 <div class="overlay" id="coverModal">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Move money">
     <h3>Move money</h3>
     <div id="coverBody"></div>
     <div class="actions" id="coverActions"></div>
@@ -652,7 +683,7 @@
 
 <!-- SETTINGS MODAL -->
 <div class="overlay" id="settingsModal">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Settings">
     <h3>⚙ Settings</h3>
     <div class="set-label">Theme</div>
     <div class="theme-grid" id="themeGrid"></div>
@@ -679,7 +710,7 @@
 
 <!-- SIGN-IN GATE -->
 <div class="overlay" id="authGate">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Sign in">
     <div class="brand" style="margin-bottom:14px">
       <div class="logo" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1h1a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="13" r="1.4" fill="currentColor"/></svg>
@@ -749,7 +780,7 @@ const CURRENCIES = {
   NOK:{sym:"kr",locale:"nb-NO"}, PLN:{sym:"zł",locale:"pl-PL"}, TRY:{sym:"₺",locale:"tr-TR"},
 };
 const THEMES = [
-  {id:"bacon",name:"Bacon",sw:["#cf4a16","#15101a","#e9cd7e"]},
+  {id:"bacon",name:"Bacon",sw:["#d8521a","#15101a","#e9cd7e"]},
   {id:"dark",name:"Original",sw:["#5b9dff","#121a2b","#34d399"]},
   {id:"light",name:"Daylight",sw:["#2563eb","#ffffff","#059669"]},
   {id:"synthwave",name:"Synthwave",sw:["#ff5fd0","#1f0d31","#22d3ee"]},
@@ -1054,6 +1085,8 @@ function applyTheme() {
   if (!t) t = "bacon";
   if (!THEMES.some(x => x.id === t)) t = "bacon";
   document.documentElement.dataset.theme = t;
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#d8521a";
 }
 function applyCurrency() {
   const c = curCfg();
@@ -1275,7 +1308,7 @@ function itemsTableHtml(gi, sgi, items, addName) {
   const addBtn = sgi == null ? `data-additembtn="${gi}"` : `data-addsgitembtn="${gi}:${sgi}"`;
   return `<div class="items-drop" data-drop="${dropKey}"><table><thead><tr><th>Item</th><th class="r">Planned</th><th class="r">Actual</th><th class="r">Δ</th><th></th></tr></thead>
         <tbody>${rows || `<tr class="empty-row"><td colspan="5" class="hint">No items yet — drag one here or add below.</td></tr>`}</tbody></table></div>
-      <div class="row-add"><input class="text" type="text" placeholder="Add item to ${esc(addName)}…" ${addAttr}><button class="btn-add" ${addBtn}>+ Item</button></div>`;
+      <div class="row-add"><input class="text" type="text" placeholder="Add item to ${esc(addName)}…" aria-label="Add item to ${esc(addName)}" ${addAttr}><button class="btn-add" ${addBtn}>+ Item</button></div>`;
 }
 function renderGroups(m) {
   const c = $("groupsContainer"), totalExp = expensesEff(m) || 1; c.innerHTML = "";
@@ -1307,7 +1340,7 @@ function renderGroups(m) {
       <div class="gbody" style="max-height:${g.collapsed ? 0 : 6000}px">
         ${itemsTableHtml(gi, null, g.items, g.name)}
         ${subHtml}
-        <div class="add-sg"><input class="text" type="text" placeholder="New subcategory in ${esc(g.name)}…" data-addsg="${gi}"><button class="btn-add" data-addsgbtn="${gi}">+ Subcategory</button></div>
+        <div class="add-sg"><input class="text" type="text" placeholder="New subcategory in ${esc(g.name)}…" aria-label="New subcategory in ${esc(g.name)}" data-addsg="${gi}"><button class="btn-add" data-addsgbtn="${gi}">+ Subcategory</button></div>
       </div>`;
     c.appendChild(div);
   });
@@ -1691,6 +1724,11 @@ function renderSettings() {
 $("settingsBtn").addEventListener("click", () => { renderSettings(); settingsModal.classList.add("show"); });
 $("settingsClose").addEventListener("click", () => settingsModal.classList.remove("show"));
 settingsModal.addEventListener("click", e => { if (e.target === settingsModal) settingsModal.classList.remove("show"); });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  const open = [...document.querySelectorAll(".overlay.show:not(#authGate)")].pop();
+  if (open) { e.preventDefault(); open.classList.remove("show"); }
+});
 /* backup: export / import the whole budget as a JSON file */
 const backupSay = (t, col) => { const msg = $("backupMsg"); if (msg) { msg.style.display = ""; msg.style.color = col; msg.textContent = t; } };
 $("exportDataBtn").addEventListener("click", () => {
