@@ -1,6 +1,6 @@
 ==========================================================
   BUDGET APP — HOW IT WORKS, WHERE IT LIVES, HOW TO UPDATE
-  (last updated 2026-11-27)
+  (last updated 2026-11-28)
 ==========================================================
 
 ----------------------------------------------------------
@@ -45,7 +45,7 @@ MONTHS CLOSE THEMSELVES
   by hand.
 
 THE ALLOCATION BAR (Budget tab)
-  Fixed order and colours: bills (dark red) - allowance (purple) -
+  Fixed order and colours: bills (red) - allowance (blue) -
   savings (light green) - one-offs (striped red) - extra saved
   (striped green) - unallocated (yellow)
   or overbudget spending (striped black). It always sums to 100% of

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="bacon">
+<html lang="en" data-theme="triptych">
 <head>
 <meta charset="UTF-8">
 <!-- Content-Security-Policy: only allow code/styles/connections from these exact
@@ -9,12 +9,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://esm.sh https://cdn.jsdelivr.net https://esm.run https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://*.convex.cloud wss://*.convex.cloud http://localhost:* ws://localhost:* https://esm.sh https://cdn.jsdelivr.net https://esm.run https://unpkg.com; base-uri 'self'; object-src 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#d8521a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23d8521a'/%3E%3Crect x='2' y='2' width='20' height='20' fill='%2315101a'/%3E%3Cpath d='M5 8.5A2 2 0 0 1 7 6.5h9a2 2 0 0 1 2 2V9h.5a1 1 0 0 1 1 1v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8.5Z' fill='none' stroke='%23f0702c' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='13' r='1.3' fill='%23f0702c'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#a81d24">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23a81d24'/%3E%3Cellipse cx='12' cy='26' rx='21' ry='10' fill='%236f0f1b'/%3E%3Crect x='6' y='3.5' width='8.5' height='15' fill='%23151214'/%3E%3Cellipse cx='14.5' cy='19.5' rx='6.5' ry='2.6' fill='%23e58ea4'/%3E%3C/svg%3E">
 <title>Budget</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bodoni+Moda:wght@600;800&family=Orbitron:wght@600;800&family=Quicksand:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --radius: 16px; --radius-sm: 10px;
@@ -23,207 +23,137 @@
     --ease: cubic-bezier(.16,1,.3,1);
     --cursym: "€"; --curpad: 24px;
   }
-  /* ===== THEMES ===== */
-  html[data-theme="dark"] {
-    --bg:#0a0f1c;
-    --bg-grad: radial-gradient(1200px 600px at 80% -10%, rgba(56,189,248,.10), transparent 60%), radial-gradient(900px 500px at -10% 10%, rgba(99,102,241,.10), transparent 55%);
-    --surface:#121a2b; --surface-2:#19233a; --elevated:#1c2840; --text:#eaf0fa; --muted:#93a1bd; --faint:#5c6b82;
-    --border:#25324d; --border-soft:#1d2740; --primary:#5b9dff; --primary-ink:#04122b;
-    --save:#34d399; --save-soft:rgba(52,211,153,.16); --spend:#38bdf8; --spend-soft:rgba(56,189,248,.16);
-    --expense:#8b95ad; --expense-soft:rgba(139,149,173,.18); --over:#fb7185; --warn:#fbbf24;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.35);
-  }
-  html[data-theme="light"] {
-    --bg:#eef1f6;
-    --bg-grad: radial-gradient(1100px 560px at 85% -12%, rgba(37,99,235,.10), transparent 60%), radial-gradient(800px 460px at -8% 6%, rgba(16,185,129,.09), transparent 55%);
-    --surface:#ffffff; --surface-2:#f5f7fb; --elevated:#ffffff; --text:#0e1726; --muted:#5a6b86; --faint:#8a97ad;
-    --border:#e3e8f0; --border-soft:#edf1f7; --primary:#2563eb; --primary-ink:#ffffff;
-    --save:#059669; --save-soft:rgba(5,150,105,.12); --spend:#0284c7; --spend-soft:rgba(2,132,199,.12);
-    --expense:#64748b; --expense-soft:rgba(100,116,139,.14); --over:#e11d48; --warn:#d97706;
-  }
-  html[data-theme="synthwave"] {
-    --bg:#140720;
-    --bg-grad: radial-gradient(1200px 600px at 80% -10%, rgba(255,95,208,.18), transparent 60%), radial-gradient(900px 520px at -10% 110%, rgba(34,211,238,.16), transparent 55%);
-    --surface:#1f0d31; --surface-2:#2a123f; --elevated:#34194c; --text:#fbe9ff; --muted:#c89ad8; --faint:#7e5b94;
-    --border:#3d2257; --border-soft:#2e1846; --primary:#ff5fd0; --primary-ink:#1a0014;
-    --save:#5ce1b9; --save-soft:rgba(92,225,185,.16); --spend:#22d3ee; --spend-soft:rgba(34,211,238,.16);
-    --expense:#b48fd0; --expense-soft:rgba(180,143,208,.2); --over:#ff5a7a; --warn:#ffd166;
-    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 40px rgba(255,95,208,.12);
-  }
-  html[data-theme="brutalist"] {
-    --font:"Space Mono", ui-monospace, monospace;
-    --bg:#f3efe2; --bg-grad:none;
-    --surface:#ffffff; --surface-2:#f3efe2; --elevated:#ffffff; --text:#111111; --muted:#444444; --faint:#777777;
-    --border:#111111; --border-soft:#111111; --primary:#2b41ff; --primary-ink:#ffffff;
-    --save:#0a8a3a; --save-soft:rgba(10,138,58,.14); --spend:#2b41ff; --spend-soft:rgba(43,65,255,.12);
-    --expense:#555555; --expense-soft:rgba(85,85,85,.15); --over:#e0245e; --warn:#c77800;
-    --radius:0px; --radius-sm:0px; --shadow:4px 4px 0 #111111;
-  }
-  html[data-theme="pastel"] {
-    --font:"Quicksand","Inter",system-ui,sans-serif;
-    --bg:#fbf2fb;
-    --bg-grad: radial-gradient(1100px 560px at 85% -12%, rgba(196,163,240,.28), transparent 60%), radial-gradient(900px 500px at -8% 8%, rgba(134,227,206,.24), transparent 55%);
-    --surface:#ffffff; --surface-2:#f7f0fb; --elevated:#ffffff; --text:#5b5170; --muted:#9a8fb0; --faint:#bcb2cc;
-    --border:#ece2f5; --border-soft:#f2ecf8; --primary:#b387ec; --primary-ink:#ffffff;
-    --save:#5ec9aa; --save-soft:rgba(134,227,206,.3); --spend:#7cc4ec; --spend-soft:rgba(124,196,236,.28);
-    --expense:#b3a7c8; --expense-soft:rgba(179,167,200,.25); --over:#f08aa6; --warn:#f3b765;
-    --radius:22px; --radius-sm:16px; --shadow:0 6px 22px rgba(150,120,200,.14);
-  }
-  html[data-theme="mono"] {
-    --bg:#fafafa; --bg-grad:none;
-    --surface:#ffffff; --surface-2:#f4f4f5; --elevated:#ffffff; --text:#18181b; --muted:#71717a; --faint:#a1a1aa;
-    --border:#e4e4e7; --border-soft:#efeff1; --primary:#18181b; --primary-ink:#ffffff;
-    --save:#3f6b54; --save-soft:rgba(63,107,84,.12); --spend:#52525b; --spend-soft:rgba(82,82,91,.1);
-    --expense:#a1a1aa; --expense-soft:rgba(161,161,170,.16); --over:#9b4a4a; --warn:#8a6d3b;
-    --radius:7px; --radius-sm:6px; --shadow:0 1px 2px rgba(0,0,0,.04), 0 6px 18px rgba(0,0,0,.05);
-  }
-  html[data-theme="glass"] {
-    --bg:#2a1a52;
-    --bg-grad: linear-gradient(135deg, #3b1d6e 0%, #1f4ed8 55%, #0e9488 100%);
-    --surface:rgba(255,255,255,.09); --surface-2:rgba(255,255,255,.06); --elevated:rgba(255,255,255,.12);
-    --text:#f4f6ff; --muted:#c7cdf0; --faint:#9298c6;
-    --border:rgba(255,255,255,.2); --border-soft:rgba(255,255,255,.12); --primary:#8ab4ff; --primary-ink:#08123a;
-    --save:#67e8c9; --save-soft:rgba(103,232,201,.18); --spend:#7dd3fc; --spend-soft:rgba(125,211,252,.18);
-    --expense:#b9c0e8; --expense-soft:rgba(185,192,232,.16); --over:#fda4c0; --warn:#fcd34d;
-    --shadow: 0 8px 32px rgba(0,0,0,.25);
-  }
-
-  /* theme-specific styling beyond colors */
-  [data-theme="synthwave"] h1, [data-theme="synthwave"] .section > h2 { font-family:"Orbitron","Inter",sans-serif; text-transform:uppercase; letter-spacing:.05em; }
-  [data-theme="synthwave"] .btn.primary, [data-theme="synthwave"] .tab.active { box-shadow:0 0 14px color-mix(in srgb,var(--primary) 60%,transparent); }
-
-  [data-theme="brutalist"] .card, [data-theme="brutalist"] .section, [data-theme="brutalist"] .kpi, [data-theme="brutalist"] .pool, [data-theme="brutalist"] .group, [data-theme="brutalist"] .modal { box-shadow:4px 4px 0 var(--text) !important; }
-  [data-theme="brutalist"] .btn, [data-theme="brutalist"] .chip, [data-theme="brutalist"] .tabs, [data-theme="brutalist"] .seg { box-shadow:3px 3px 0 var(--text); }
-  [data-theme="brutalist"] .btn:active, [data-theme="brutalist"] .chip:active { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--text); }
-  [data-theme="brutalist"] h1, [data-theme="brutalist"] .section > h2 { text-transform:uppercase; }
-  [data-theme="glass"] .card, [data-theme="glass"] .section, [data-theme="glass"] .modal, [data-theme="glass"] .tabs, [data-theme="glass"] .seg, [data-theme="glass"] .chip, [data-theme="glass"] .badge, [data-theme="glass"] .kpi, [data-theme="glass"] .pool, [data-theme="glass"] .group, [data-theme="glass"] .btn, [data-theme="glass"] input.text, [data-theme="glass"] input.money, [data-theme="glass"] select.text { backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
-
-  /* ===== BACON — after Francis Bacon's paintings: a flat burnt-orange ground with an arena ellipse,
-     dark voids hung in gilt frames behind glass, pale space-frame cages, curtain striations,
-     a flesh-pink smear under each title, isolating rings and small arrows. ===== */
-  html[data-theme="bacon"] {
+  /* ===== TRIPTYCH — after Francis Bacon's late triptychs: a flat blood-red wall over a curved oxblood floor with its rail,
+     bare-linen canvases with thin drawn edges, black doorway voids, pooled pink shadows, a pull-cord light,
+     Letraset capitals, and a ring and an arrow around the figure that matters. ===== */
+  html[data-theme="triptych"] {
     --font:"Archivo","Inter",system-ui,sans-serif;
-    --bg:#d8521a;
-    --bg-grad: repeating-linear-gradient(0deg, rgba(0,0,0,.035) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px);
-    --surface:#15101a; --surface-2:#1f1724; --elevated:#271d2d; --text:#efe5d3; --muted:#b9a995; --faint:#8f7f72;
-    --border:#776473; --border-soft:#33283a; --primary:#f0702c; --primary-ink:#160d08;
-    --save:#8fc48a; --save-soft:rgba(143,196,138,.16); --spend:#c3a0e6; --spend-soft:rgba(195,160,230,.16);
-    --expense:#e09a9a; --expense-soft:rgba(224,154,154,.18); --over:#ff5a5f; --warn:#e3b341;
+    --ink:#151214; --paper:#f6eedd; --pool:#e58ea4;
+    --bg:#a81d24;
+    --bg-grad: repeating-linear-gradient(0deg, rgba(21,18,20,.03) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px);
+    --surface:#eadfc8; --surface-2:#dfd2b6; --elevated:#f6eedd; --text:#151214; --muted:#52463d; --faint:#63574e;
+    --border:#85755f; --border-soft:#cdbf9f; --primary:#151214; --primary-ink:#f6eedd;
+    --save:#1c6349; --save-soft:rgba(28,99,73,.14); --spend:#1f4e8c; --spend-soft:rgba(31,78,140,.14);
+    --expense:#7d2a35; --expense-soft:rgba(125,42,53,.14); --over:#b0182b; --warn:#7d5200;
     --radius:0px; --radius-sm:0px;
-    --shadow: 0 2px 0 rgba(0,0,0,.35), 0 18px 34px rgba(60,14,0,.38);
-    --shadow-lg: 0 30px 70px rgba(40,8,0,.55);
-    --gilt: linear-gradient(135deg,#7a5a1c 0%,#e9cd7e 22%,#a17a2a 45%,#f3dc97 62%,#8a6720 82%,#d9b964 100%);
-    --cage: rgba(233,205,126,.32); --cx:12px; --cy:9px;
+    --shadow:none; --shadow-lg:0 0 0 1px #151214, 0 30px 60px rgba(20,2,5,.55);
   }
-  [data-theme="bacon"] ::selection { background:var(--primary); color:#000; }
+  [data-theme="triptych"] ::selection { background:var(--pool); color:#151214; }
 
-  /* the ground: an elliptical arena on the orange field, and a bare bulb on its cord */
-  [data-theme="bacon"] body::after { content:""; position:fixed; left:50%; bottom:-24vh; width:128vw; height:56vh; transform:translateX(-50%);
-    border:2px solid rgba(22,8,3,.38); border-radius:50%; background:rgba(110,26,0,.20); pointer-events:none; z-index:-1; }
-  @media (min-width:1200px) {
-    [data-theme="bacon"] body::before { content:""; position:fixed; top:0; left:calc(50% + 530px); width:14px; height:86px; pointer-events:none;
-      background: linear-gradient(#17100c,#17100c) 50% 0 / 1.5px 74px no-repeat,
-                  radial-gradient(circle, #f8ecc0 0 36%, #17100c 38% 50%, transparent 52%) 50% 100% / 14px 14px no-repeat; }
+  /* the room: the floor curves up from below with a tubular rail round it; on wide screens a doorway stands on it and its shadow pools out */
+  [data-theme="triptych"] body::before { content:""; position:fixed; left:50%; bottom:-34vh; width:170vw; height:68vh; transform:translateX(-50%);
+    border-radius:50%; background:#6f0f1b; border:2px solid rgba(21,18,20,.75); outline:1.5px solid rgba(21,18,20,.6); outline-offset:16px; pointer-events:none; z-index:-1; }
+  @media (min-width:1360px) {
+    [data-theme="triptych"] body::after { content:""; position:fixed; left:calc(50% - 650px); bottom:19vh; width:200px; height:48vh; pointer-events:none; z-index:-1;
+      background: radial-gradient(ellipse at 50% 50%, var(--pool) 0 68%, transparent 70%) 20px 100% / 176px 44px no-repeat,
+                  linear-gradient(#151214,#151214) 0 0 / 88px calc(100% - 20px) no-repeat; }
   }
 
-  /* header sits directly on the orange */
-  [data-theme="bacon"] .brand h1 { color:#150a05; font-size:24px; }
-  [data-theme="bacon"] .brand p { color:#150a05; font-weight:500; }
-  [data-theme="bacon"] .toolbar > .icon-btn { color:#150a05; }
-  [data-theme="bacon"] .logo { background:#15101a; color:var(--primary); border-radius:0; border:2px solid #e3c877; box-shadow:inset 0 0 0 1px #000, var(--shadow); }
-  [data-theme="bacon"] h1, [data-theme="bacon"] .section > h2, [data-theme="bacon"] .modal h3,
-  [data-theme="bacon"] .kpi .kv, [data-theme="bacon"] .month-label, [data-theme="bacon"] .save-more .tval {
-    font-family:"Bodoni Moda","Bodoni MT","Didot",Georgia,serif; font-weight:700; letter-spacing:0; }
-  [data-theme="bacon"] .month-label { font-size:15.5px; }
-  [data-theme="bacon"] .seg, [data-theme="bacon"] .chip { border-color:#000; }
-  [data-theme="bacon"] .seg { box-shadow:0 0 0 1px rgba(233,205,126,.55), var(--shadow); }
-  [data-theme="bacon"] .badge { background:#15101a; border-color:#000; border-radius:0; text-transform:uppercase; letter-spacing:.06em; font-size:12px; }
-  [data-theme="bacon"] .badge.done { background:#15101a; color:var(--save); border-color:#000; }
+  /* header sits directly on the wall */
+  [data-theme="triptych"] .brand { position:relative; z-index:0; }
+  [data-theme="triptych"] .brand h1 { font-size:27px; line-height:1.05; }
+  [data-theme="triptych"] .brand h1, [data-theme="triptych"] .brand p, [data-theme="triptych"] .toolbar > .icon-btn { color:var(--paper); }
+  [data-theme="triptych"] .toolbar > .icon-btn:hover { color:var(--text); }
+  [data-theme="triptych"] .logo { position:relative; width:30px; height:40px; border-radius:0; background:#151214; color:var(--paper); box-shadow:none; }
+  [data-theme="triptych"] .logo::after { content:""; position:absolute; left:38%; bottom:-7px; width:36px; height:14px; border-radius:50%; background:var(--pool); z-index:-1; }
+  [data-theme="triptych"] h1, [data-theme="triptych"] .section > h2, [data-theme="triptych"] .modal h3, [data-theme="triptych"] .kpi .kv,
+  [data-theme="triptych"] .month-label, [data-theme="triptych"] .save-more .tval, [data-theme="triptych"] .tab, [data-theme="triptych"] .btn,
+  [data-theme="triptych"] .badge, [data-theme="triptych"] .win-chips button {
+    font-family:"Archivo Narrow","Archivo","Arial Narrow",sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.05em; }
+  [data-theme="triptych"] .month-label { font-size:15px; }
+  [data-theme="triptych"] .seg, [data-theme="triptych"] .chip, [data-theme="triptych"] .tabs, [data-theme="triptych"] .win-chips { background:var(--paper); border-color:#151214; }
+  [data-theme="triptych"] .badge { background:#151214; color:var(--paper); border-color:#151214; font-size:12px; }
+  [data-theme="triptych"] .badge.done { background:#151214; color:#9bdcbf; border-color:#151214; }
+  [data-theme="triptych"] .tab { font-size:13.5px; }
+  [data-theme="triptych"] .win-chips button { font-size:12.5px; }
 
-  /* tabs: a dark rail, the live one marked with an arrow */
-  [data-theme="bacon"] .tabs { border-radius:0; border-color:#000; padding:4px; }
-  [data-theme="bacon"] .tab { border-radius:0; text-transform:uppercase; letter-spacing:.08em; font-size:12.5px; }
-  [data-theme="bacon"] .tab.active::before { content:"\2192"; content:"\2192" / ""; font-weight:800; }
+  /* every section is a canvas left bare: linen weave, a thin drawn edge, and a shadow that pools out from under it */
+  [data-theme="triptych"] .section, [data-theme="triptych"] .modal {
+    position:relative; border:1px solid #151214; border-radius:0;
+    background: repeating-linear-gradient(0deg, rgba(110,84,40,.05) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(255,255,255,.1) 0 1px, transparent 1px 3px), var(--surface); }
+  [data-theme="triptych"] .section { margin-bottom:24px; }
+  [data-theme="triptych"] .section::after { content:""; position:absolute; left:-12px; bottom:-17px; width:58%; height:34px; background:var(--pool);
+    border-radius:48% 52% 62% 38% / 58% 46% 54% 42%; pointer-events:none; z-index:-1; }
+  [data-theme="triptych"] .section:nth-of-type(even)::after { left:auto; right:-11px; width:44%; background:#1a0b0d; border-radius:55% 45% 40% 60% / 45% 60% 40% 55%; }
+  [data-theme="triptych"] .section > h2 { font-size:17px; padding-bottom:9px; margin-bottom:14px; border-bottom:1px solid currentColor; }
+  [data-theme="triptych"] .section > h2 .hint { font-family:var(--font); text-transform:none; letter-spacing:0; }
+  [data-theme="triptych"] .sec-icon { width:22px; height:28px; border-radius:0; background:#151214 !important; color:var(--paper) !important; font-size:12px; box-shadow:4px 3px 0 var(--pool); margin-right:3px; }
 
-  /* every section is a canvas: gilt frame, glass sheen, a void with curtain striations, a space-frame cage */
-  [data-theme="bacon"] .section, [data-theme="bacon"] .modal {
-    position:relative; border-radius:0; border:6px solid; border-image:var(--gilt) 1;
-    background:
-      linear-gradient(115deg, transparent 38%, rgba(255,255,255,.04) 46%, transparent 54%),
-      linear-gradient(to bottom, transparent 0, var(--surface) 80%),
-      repeating-linear-gradient(90deg, rgba(239,229,211,.06) 0 1px, transparent 1px 11px),
-      var(--surface);
-    box-shadow: inset 0 0 0 1px #000, inset 0 0 70px rgba(0,0,0,.55), var(--shadow); }
-  [data-theme="bacon"] .section::before { content:""; position:absolute; inset:var(--cy) var(--cx); border:1px solid var(--cage); pointer-events:none; }
-  [data-theme="bacon"] .section::after { content:""; position:absolute; inset:0; pointer-events:none;
-    --d1: linear-gradient(to top right, transparent calc(50% - .6px), var(--cage) calc(50% - .6px), var(--cage) calc(50% + .6px), transparent calc(50% + .6px));
-    --d2: linear-gradient(to bottom right, transparent calc(50% - .6px), var(--cage) calc(50% - .6px), var(--cage) calc(50% + .6px), transparent calc(50% + .6px));
-    background: var(--d1) left top / var(--cx) var(--cy) no-repeat, var(--d2) right top / var(--cx) var(--cy) no-repeat,
-                var(--d2) left bottom / var(--cx) var(--cy) no-repeat, var(--d1) right bottom / var(--cx) var(--cy) no-repeat; }
-  [data-theme="bacon"] .section > h2 { font-size:19px; padding-bottom:9px; margin-bottom:13px;
-    background: radial-gradient(ellipse at 0% 50%, rgba(224,154,154,.8), rgba(224,154,154,.2) 55%, transparent 72%) left bottom / 230px 5px no-repeat; }
-  [data-theme="bacon"] .sec-icon { background:transparent !important; border:1.5px solid currentColor; border-radius:50%; font-size:12px; }
+  /* a closed month casts no shadow: the canvas greys, its edge is dashed, fields lose their boxes, actions fade - and everything stays readable */
+  [data-theme="triptych"] .locked { opacity:1; filter:none; }
+  [data-theme="triptych"] .section.locked { background:#dcd5c6; border-style:dashed; }
+  [data-theme="triptych"] .section.locked::after { display:none; }
+  [data-theme="triptych"] .section.locked input, [data-theme="triptych"] .section.locked select { background:transparent; border-color:transparent; border-bottom-color:var(--border-soft); }
+  [data-theme="triptych"] .locked :is(.btn, .btn-add, .btn-x, .drag-handle, .row-add, .add-sg, .add-cat) { opacity:.45; }
 
-  /* the allocation bar: a framed rail in Bacon's pigments */
-  [data-theme="bacon"] .alloc-bar { height:26px; border-radius:0; border:1px solid #000; background:#0b080d; outline:1px solid rgba(233,205,126,.5); outline-offset:3px; margin:6px 4px 4px; }
-  [data-theme="bacon"] .seg-bills { background:#c0243a; }
-  [data-theme="bacon"] .alloc-bar > span + span { box-shadow:inset 2px 0 0 #0b080d; }
-  [data-theme="bacon"] .seg-allow { background:#7a52b3; }
-  [data-theme="bacon"] .seg-sav { background:#4f9e7f; }
-  [data-theme="bacon"] .seg-left { background:#e3b341; }
-  [data-theme="bacon"] .seg-oneoff { background:repeating-linear-gradient(45deg,#d1343f,#d1343f 6px,#f0b8b0 6px,#f0b8b0 12px); }
-  [data-theme="bacon"] .seg-sweep { background:repeating-linear-gradient(45deg,#4f9e7f,#4f9e7f 6px,#cfe6d2 6px,#cfe6d2 12px); }
-  [data-theme="bacon"] .seg-over { background:repeating-linear-gradient(45deg,#0b080d,#0b080d 6px,#efe5d3 6px,#efe5d3 12px); }
-  [data-theme="bacon"] .leg-box { background:transparent; }
-  [data-theme="bacon"] .leg-box .sw { border-radius:50%; }
-  [data-theme="bacon"] .leg-box .leg-name, [data-theme="bacon"] .field label, [data-theme="bacon"] .sav-glabel,
-  [data-theme="bacon"] .kpi .kl, [data-theme="bacon"] .inc-wd-head { text-transform:uppercase; letter-spacing:.07em; font-size:12px; }
-  [data-theme="bacon"] th, [data-theme="bacon"] .subgroup table th { font-size:12px; }
+  /* the doorway: the month's allocation and the plan's results sit in a black void, lit by a pull-cord bulb */
+  [data-theme="triptych"] .recap + .section, [data-theme="triptych"] .kpi {
+    --surface:#151214; --surface-2:#211d1f; --elevated:#2a2527; --text:#f6eedd; --muted:#cbbfb1; --faint:#9a908c;
+    --border:#8b8280; --border-soft:#3d3638; --primary:#f6eedd; --primary-ink:#151214;
+    --save:#9bdcbf; --spend:#a9cdf0; --expense:#eba6a6; --over:#ff9090; --warn:#f2c14e;
+    background:#151214; color:var(--text); border-color:#151214; }
+  [data-theme="triptych"] .recap + .section .sec-icon { background:var(--paper) !important; color:#151214 !important; }
+  @media (min-width:601px) {
+    [data-theme="triptych"] .recap + .section::before { content:""; position:absolute; top:0; right:36px; width:12px; height:44px; pointer-events:none; opacity:.85;
+      background: linear-gradient(#f6eedd,#f6eedd) 50% 0 / 1px 34px no-repeat, radial-gradient(circle, #f6eedd 0 44%, transparent 48%) 50% 100% / 11px 11px no-repeat; }
+  }
 
-  /* controls */
-  [data-theme="bacon"] input.money, [data-theme="bacon"] input.text, [data-theme="bacon"] select.text, [data-theme="bacon"] .sav-gsel {
-    background:#0c090e; border:1px solid var(--border); border-bottom-color:rgba(239,229,211,.7); border-radius:0; color:var(--text); }
-  [data-theme="bacon"] .btn { border-color:#000; text-transform:uppercase; letter-spacing:.07em; font-size:12.5px; }
-  [data-theme="bacon"] .btn.sm { font-size:12px; }
-  [data-theme="bacon"] footer .btn.primary { background:#15101a; color:var(--text); border-color:#000; box-shadow:0 0 0 1px rgba(233,205,126,.55), var(--shadow); }
-  [data-theme="bacon"] .gname, [data-theme="bacon"] .sgname, [data-theme="bacon"] td .cell, [data-theme="bacon"] .btn-x,
-  [data-theme="bacon"] .theme-opt, [data-theme="bacon"] .theme-swatch, [data-theme="bacon"] .leg-box .sw.seg-oneoff { border-radius:0; }
-  [data-theme="bacon"] .leg-box .sw { border-radius:50% !important; }
-  [data-theme="bacon"] .group { background:#100c14; }
-  [data-theme="bacon"] .win-chips { border-radius:0; border-color:#000; } [data-theme="bacon"] .win-chips button { border-radius:0; }
+  /* the allocation bar: a tubular rail in Bacon's pigments */
+  [data-theme="triptych"] .alloc-bar { height:24px; border-radius:999px; border:1px solid #000; background:#0b080d; outline:1px solid rgba(246,238,221,.6); outline-offset:4px; margin:8px 5px 6px; }
+  [data-theme="triptych"] .alloc-bar > span + span { box-shadow:inset 2px 0 0 #0b080d; }
+  [data-theme="triptych"] .seg-bills { background:#d1344a; }
+  [data-theme="triptych"] .seg-allow { background:#5a94e0; }
+  [data-theme="triptych"] .seg-sav { background:#46a886; }
+  [data-theme="triptych"] .seg-left { background:#f2b632; }
+  [data-theme="triptych"] .seg-oneoff { background:repeating-linear-gradient(45deg,#d1344a,#d1344a 6px,#f6c4bc 6px,#f6c4bc 12px); }
+  [data-theme="triptych"] .seg-sweep { background:repeating-linear-gradient(45deg,#46a886,#46a886 6px,#d3ecd9 6px,#d3ecd9 12px); }
+  [data-theme="triptych"] .seg-over { background:repeating-linear-gradient(45deg,#0b080d,#0b080d 6px,#f6eedd 6px,#f6eedd 12px); }
+  [data-theme="triptych"] .leg-box { background:transparent; border-color:var(--border-soft); }
+  [data-theme="triptych"] .leg-box .sw { border-radius:50% !important; }
+  [data-theme="triptych"] .badge, [data-theme="triptych"] th, [data-theme="triptych"] .subgroup table th { font-size:12px; }
 
-  /* arrows point at the number that matters */
-  [data-theme="bacon"] #savLeft::before, [data-theme="bacon"] .modal .mrow.total > span:first-child::before { content:"\2192\00a0"; content:"\2192\00a0" / ""; color:var(--over); font-weight:800; }
+  /* controls: primed-white patches on the linen, each on a ledger line; the rails (tabs, month, chips) stay round */
+  [data-theme="triptych"] input.money, [data-theme="triptych"] input.text, [data-theme="triptych"] select.text, [data-theme="triptych"] .sav-gsel,
+  [data-theme="triptych"] .oo-row .cell.name { background:var(--elevated); border:1px solid var(--border); border-bottom-color:var(--text); border-radius:0; color:var(--text); }
+  [data-theme="triptych"] .btn { background:var(--elevated); border-color:#151214; font-size:13px; }
+  [data-theme="triptych"] .btn:hover { background:var(--surface-2); }
+  [data-theme="triptych"] .btn.sm { font-size:12.5px; }
+  [data-theme="triptych"] .btn.primary, [data-theme="triptych"] .btn.primary:hover { background:#151214; color:var(--paper); filter:none; }
+  [data-theme="triptych"] .btn.primary:hover { background:#2e2a2c; }
+  [data-theme="triptych"] .btn:disabled:hover { background:var(--elevated); }
+  [data-theme="triptych"] .btn.primary:disabled:hover { background:#151214; }
+  /* hierarchy: in-section actions are outlined, so the figures lead and solid black marks only the live tab and a dialog's main action */
+  [data-theme="triptych"] .section .btn.sm.primary { background:transparent; color:var(--text); border-color:var(--text); }
+  [data-theme="triptych"] .section .btn.sm.primary:hover { background:#151214; color:var(--paper); }
+  [data-theme="triptych"] .group { border-color:var(--border); }
+  [data-theme="triptych"] .gname, [data-theme="triptych"] .sgname, [data-theme="triptych"] td .cell { border-radius:0; border-bottom-color:var(--border); }
+  [data-theme="triptych"] .btn-x { border-radius:0; }
 
-  /* the closed-month note: a flat pink field */
-  [data-theme="bacon"] .recap { background:#e2a9bd; color:#1c0d13; border:6px solid; border-image:var(--gilt) 1; box-shadow:inset 0 0 0 1px #000, var(--shadow); }
-  [data-theme="bacon"] .recap b { color:#5a0f1e; }
-  [data-theme="bacon"] .recap b[style] { color:#8a0f1c !important; }
+  /* the figure that matters is ringed, and an arrow points at it */
+  [data-theme="triptych"] #savLeft b { display:inline-block; margin-left:4px; padding:3px 16px; border:1.5px solid currentColor; border-radius:50%; }
+  [data-theme="triptych"] #savLeft::before, [data-theme="triptych"] .modal .mrow.total > span:first-child::before { content:"\2192\00a0"; content:"\2192\00a0" / ""; color:var(--over); font-weight:800; }
 
-  /* a closed month stays fully readable: the gilt frame turns to lead, fields lose their boxes, actions fade */
-  [data-theme="bacon"] .locked { opacity:1; filter:none; border-image:linear-gradient(135deg,#4d4a4f 0%,#aaa5a1 24%,#5d595e 50%,#bab4af 70%,#555157 100%) 1; }
-  [data-theme="bacon"] .section.locked input, [data-theme="bacon"] .section.locked select { background:transparent; border-color:transparent; border-bottom-color:var(--border-soft); }
-  [data-theme="bacon"] .locked :is(.btn, .btn-add, .btn-x, .drag-handle, .row-add, .add-sg, .add-cat) { opacity:.45; }
-  /* keyboard focus: a pale ring with a dark halo, visible on the orange ground and on the voids */
-  [data-theme="bacon"] :focus-visible { outline:2px solid #f6ecd2; outline-offset:2px; box-shadow:0 0 0 5px #0b080d; }
-  /* hierarchy: in-section actions are outlined, so the figures lead and solid orange marks only the live tab and a dialog's main action */
-  [data-theme="bacon"] .section .btn.sm.primary { background:transparent; color:var(--primary); border-color:var(--primary); box-shadow:none; }
-  [data-theme="bacon"] .section .btn.sm.primary:hover { background:var(--primary); color:var(--primary-ink); filter:none; }
-  /* affordance: values you can type over sit on a ledger line */
-  [data-theme="bacon"] .gname, [data-theme="bacon"] .sgname, [data-theme="bacon"] td .cell { border-bottom-color:var(--border); }
-  /* one icon language: line glyphs in rings, no colour emoji */
-  [data-theme="bacon"] .emo { display:none; }
-  [data-theme="bacon"] .sec-icon[data-g] { font-size:0; }
-  [data-theme="bacon"] .sec-icon[data-g]::before { content:attr(data-g); content:attr(data-g) / ""; font-size:12px; }
+  /* the closed-month note: a flat field of cadmium orange */
+  [data-theme="triptych"] .recap { background:#e9853c; color:#151214; border:1px solid #151214; }
+  [data-theme="triptych"] .recap b { color:#151214; }
+  [data-theme="triptych"] .recap b[style] { color:#5a0012 !important; text-decoration:underline; }
 
-  [data-theme="bacon"] .overlay { background:rgba(58,15,2,.74); }
+  /* keyboard focus: a dark ring with a pale halo, visible on the wall, the linen and the voids */
+  [data-theme="triptych"] :focus-visible { outline:2px solid #151214; outline-offset:2px; box-shadow:0 0 0 5px #f6eedd; }
+  /* one icon language: line glyphs in the doorways, no colour emoji */
+  [data-theme="triptych"] .emo { display:none; }
+  [data-theme="triptych"] .sec-icon[data-g] { font-size:0; }
+  [data-theme="triptych"] .sec-icon[data-g]::before { content:attr(data-g); content:attr(data-g) / ""; font-size:12px; }
+
+  [data-theme="triptych"] .overlay { background:rgba(36,5,9,.72); }
   @media (max-width:480px) {
-    html[data-theme="bacon"] { --cx:7px; --cy:6px; }
-    [data-theme="bacon"] .section, [data-theme="bacon"] .modal, [data-theme="bacon"] .recap { border-width:4px; }
-    [data-theme="bacon"] .brand h1 { font-size:20px; }
-    /* small screens: drop the cage and give the width back to the content */
-    [data-theme="bacon"] .section::before, [data-theme="bacon"] .section::after { display:none; }
-    [data-theme="bacon"] .section { padding-left:10px; padding-right:10px; }
+    [data-theme="triptych"] .brand h1 { font-size:22px; }
+    [data-theme="triptych"] .brand p { font-size:12px; }
+    [data-theme="triptych"] .logo { width:27px; height:36px; }
+    [data-theme="triptych"] .section > h2 { font-size:16px; }
+    [data-theme="triptych"] .section { margin-bottom:20px; }
+    [data-theme="triptych"] .section::after { height:26px; bottom:-12px; left:-5px; }
+    [data-theme="triptych"] .section:nth-of-type(even)::after { right:-5px; }
   }
 
   * { box-sizing: border-box; }
@@ -453,13 +383,6 @@
   .modal .note { font-size:13px; color:var(--muted); margin:12px 0; }
   .modal .actions { display:flex; gap:10px; justify-content:flex-end; margin-top:8px; }
   .set-label { font-weight:650; font-size:13px; margin:18px 0 9px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
-  .theme-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
-  .theme-opt { border:2px solid var(--border); border-radius:12px; padding:10px; cursor:pointer; background:var(--surface-2); transition:border-color .15s,transform .1s; }
-  .theme-opt:hover { transform:translateY(-1px); }
-  .theme-opt.on { border-color:var(--primary); }
-  .theme-swatch { height:34px; border-radius:8px; display:flex; overflow:hidden; margin-bottom:7px; }
-  .theme-swatch span { flex:1; }
-  .theme-opt .tn { font-size:12.5px; font-weight:600; text-align:center; }
 
   .btn:disabled { opacity:.5; cursor:not-allowed; }
   .btn:disabled:hover { background:var(--surface); filter:none; }
@@ -481,7 +404,6 @@
 
     .pools { grid-template-columns:1fr; }
     .field label { min-width:100%; }
-    .theme-grid { grid-template-columns:repeat(2,1fr); }
     .section { padding:16px 15px; }
     .modal { padding:20px; }
   }
@@ -686,8 +608,6 @@
 <div class="overlay" id="settingsModal">
   <div class="modal" role="dialog" aria-modal="true" aria-label="Settings">
     <h3>⚙ Settings</h3>
-    <div class="set-label">Theme</div>
-    <div class="theme-grid" id="themeGrid"></div>
     <div class="set-label">Currency</div>
     <select id="currencySelect" class="text" style="width:100%"></select>
     <div style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px">
@@ -737,8 +657,8 @@ window.__BUDGET_OK = false;
 setTimeout(function () {
   if (window.__BUDGET_OK) return;
   var d = document.createElement("div");
-  d.style.cssText = "position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:24px;background:#0a0f1c;color:#eaf0fa;font-family:system-ui,'Segoe UI',sans-serif;text-align:center";
-  d.innerHTML = "<div style='max-width:480px'><h2 style='margin:0 0 10px'>Couldn't finish loading</h2><p style='color:#93a1bd;line-height:1.6'>The app couldn't load its database library. This is usually a slow connection, a <b>VPN or ad-blocker</b>, or a network that blocks the service it loads from. Try reloading, switching networks (e.g. mobile data), or turning off any VPN/ad-blocker. If you opened a downloaded file directly, open your <b>https://…github.io</b> link instead.</p></div>";
+  d.style.cssText = "position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:24px;background:#eadfc8;color:#151214;font-family:system-ui,'Segoe UI',sans-serif;text-align:center";
+  d.innerHTML = "<div style='max-width:480px'><h2 style='margin:0 0 10px'>Couldn't finish loading</h2><p style='color:#52463d;line-height:1.6'>The app couldn't load its database library. This is usually a slow connection, a <b>VPN or ad-blocker</b>, or a network that blocks the service it loads from. Try reloading, switching networks (e.g. mobile data), or turning off any VPN/ad-blocker. If you opened a downloaded file directly, open your <b>https://…github.io</b> link instead.</p></div>";
   document.body.appendChild(d);
 }, 20000);
 </script>
@@ -780,16 +700,6 @@ const CURRENCIES = {
   AUD:{sym:"$",locale:"en-AU"}, INR:{sym:"₹",locale:"en-IN"}, SEK:{sym:"kr",locale:"sv-SE"},
   NOK:{sym:"kr",locale:"nb-NO"}, PLN:{sym:"zł",locale:"pl-PL"}, TRY:{sym:"₺",locale:"tr-TR"},
 };
-const THEMES = [
-  {id:"bacon",name:"Bacon",sw:["#d8521a","#15101a","#e9cd7e"]},
-  {id:"dark",name:"Original",sw:["#5b9dff","#121a2b","#34d399"]},
-  {id:"light",name:"Daylight",sw:["#2563eb","#ffffff","#059669"]},
-  {id:"synthwave",name:"Synthwave",sw:["#ff5fd0","#1f0d31","#22d3ee"]},
-  {id:"brutalist",name:"Brutalist",sw:["#2b41ff","#f3efe2","#111111"]},
-  {id:"pastel",name:"Pastel",sw:["#b387ec","#fbf2fb","#5ec9aa"]},
-  {id:"mono",name:"Mono",sw:["#18181b","#fafafa","#3f6b54"]},
-  {id:"glass",name:"Glass",sw:["#8ab4ff","#3b1d6e","#67e8c9"]},
-];
 const curCfg = () => CURRENCIES[(data.settings && data.settings.currency)] || CURRENCIES.EUR;
 const eur = n => new Intl.NumberFormat(curCfg().locale, { style:"currency", currency:(data.settings&&data.settings.currency)||"EUR", maximumFractionDigits:2 }).format(Number(n)||0);
 const pct = n => { let r = Math.round((Number(n)||0)*10)/10; if (r === 0) r = 0; return r.toLocaleString(undefined,{maximumFractionDigits:1})+"%"; };
@@ -945,7 +855,7 @@ let syncReady = false; // true once this device's data is in sync with the cloud
 function blankMonth() {
   return { income:0, bonus:0, groups:[], oneOff:[], savingsGoals:[], finalized:false, applied:null };
 }
-function normalize(d) { d.settings ??= {}; d.savings ??= {}; d.investments ??= {}; d.poolTx ??= {}; d.months ??= {}; Object.values(d.months).forEach(m => { m.oneOff ??= []; (m.groups || []).forEach(g => { g.subgroups ??= []; g.subgroups.forEach(sg => { sg.items ??= []; }); }); }); migrateBuffer(d); migrateContribTx(d); migrateAllowance(d); migratePies(d); migrateSavings(d); migrateSavGroups(d); migrateLevel(d); if (!d.settings.lookV) { d.settings.lookV = 1; d.settings.theme = "bacon"; } return d; }
+function normalize(d) { d.settings ??= {}; d.savings ??= {}; d.investments ??= {}; d.poolTx ??= {}; d.months ??= {}; Object.values(d.months).forEach(m => { m.oneOff ??= []; (m.groups || []).forEach(g => { g.subgroups ??= []; g.subgroups.forEach(sg => { sg.items ??= []; }); }); }); migrateBuffer(d); migrateContribTx(d); migrateAllowance(d); migratePies(d); migrateSavings(d); migrateSavGroups(d); migrateLevel(d); return d; }
 function load() {
   let raw; try { raw = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch {}
   if (raw && raw.months) return normalize(raw);
@@ -1109,13 +1019,10 @@ function syncContributions() {
 }
 
 /* ===== theme + currency ===== */
-function applyTheme() {
-  let t = data.settings.theme;
-  if (!t) t = "bacon";
-  if (!THEMES.some(x => x.id === t)) t = "bacon";
-  document.documentElement.dataset.theme = t;
+function applyTheme() { // one look only; a theme saved by an older version is ignored
+  document.documentElement.dataset.theme = "triptych";
   const tc = document.querySelector('meta[name="theme-color"]');
-  if (tc) tc.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#d8521a";
+  if (tc) tc.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#a81d24";
 }
 function applyCurrency() {
   const c = curCfg();
@@ -1751,11 +1658,6 @@ function bindPlan() {
 /* ===== settings (gear) ===== */
 const settingsModal = $("settingsModal");
 function renderSettings() {
-  const curT = document.documentElement.dataset.theme;
-  $("themeGrid").innerHTML = THEMES.map(t => `
-    <div class="theme-opt ${t.id === curT ? "on" : ""}" data-theme-opt="${t.id}">
-      <div class="theme-swatch">${t.sw.map(c => `<span style="background:${c}"></span>`).join("")}</div>
-      <div class="tn">${t.name}</div></div>`).join("");
   const cur = (data.settings.currency) || "EUR";
   $("currencySelect").innerHTML = Object.keys(CURRENCIES).map(code => `<option value="${code}" ${code === cur ? "selected" : ""}>${code} — ${CURRENCIES[code].sym}</option>`).join("");
 }
@@ -1793,10 +1695,6 @@ $("importDataFile").addEventListener("change", async e => {
   save(); // stamps a fresh updatedAt → this copy wins everywhere you're signed in
   applyTheme(); applyCurrency(); render();
   backupSay("Imported ✓ — this is now your budget on every signed-in device.", "var(--save)");
-});
-$("themeGrid").addEventListener("click", e => {
-  const t = e.target.closest("[data-theme-opt]"); if (!t) return;
-  data.settings.theme = t.dataset.themeOpt; save(); applyTheme(); renderSettings();
 });
 $("currencySelect").addEventListener("change", e => { data.settings.currency = e.target.value; save(); applyCurrency(); render(); });
 
