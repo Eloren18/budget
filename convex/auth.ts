@@ -4,9 +4,11 @@ import { internal } from "./_generated/api";
 import {
   ADMIN_EMAIL,
   OTP_DAILY_CAP,
+  OTP_GLOBAL_DAILY_CAP,
   OTP_RESEND_COOLDOWN_MS,
   OTP_TTL_MS,
   SESSION_MAX_AGE_MS,
+  isEmail,
   norm,
   randomToken,
   sessionOf,
@@ -19,8 +21,9 @@ export const requestCode = action({
   args: { email: v.string() },
   returns: v.null(),
   handler: async (ctx, args) => {
+    if (args.email.length > 400) throw new ConvexError("Enter a valid email address.");
     const email = norm(args.email);
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new ConvexError("Enter a valid email address.");
+    if (!isEmail(email)) throw new ConvexError("Enter a valid email address.");
     const allowed = await ctx.runQuery(internal.auth.checkAllowed, { email });
     // Uninvited addresses get the same outward result as invited ones, so the
     // response never reveals who is on the access list. The real reason is logged.
@@ -101,6 +104,10 @@ export const storeCode = internalMutation({
       throw new ConvexError("A code was just sent — check your inbox (and spam) first.");
     if (recent.length >= OTP_DAILY_CAP)
       throw new ConvexError("Too many codes requested today — try again tomorrow.");
+    // One ceiling for all addresses together, so nobody can use the app to send mail in bulk.
+    const all = await ctx.db.query("otps").take(500);
+    if (all.filter((o) => now - o.sentAt < 24 * 60 * 60 * 1000).length >= OTP_GLOBAL_DAILY_CAP)
+      throw new ConvexError("Too many codes requested today — try again tomorrow.");
     // Prune rows older than the 24h counting window.
     for (const o of existing) if (now - o.sentAt >= 24 * 60 * 60 * 1000) await ctx.db.delete(o._id);
     await ctx.db.insert("otps", { email, codeHash, expiresAt: now + OTP_TTL_MS, attempts: 0, sentAt: now });
@@ -128,8 +135,11 @@ export const verifyCode = action({
   args: { email: v.string(), code: v.string() },
   returns: v.object({ token: v.string(), email: v.string() }),
   handler: async (ctx, args): Promise<{ token: string; email: string }> => {
-    const email = norm(args.email);
-    const codeHash = await sha256Hex(email + ":" + args.code.trim());
+    const email = args.email.length > 400 ? "" : norm(args.email);
+    const code = args.code.length > 20 ? "" : args.code.trim();
+    // Malformed input gets the same answer as a wrong code, without touching the database.
+    if (!isEmail(email) || !/^\d{6}$/.test(code)) throw new ConvexError("That code didn't work — check it and try again.");
+    const codeHash = await sha256Hex(email + ":" + code);
     const token = randomToken();
     await ctx.runMutation(internal.auth.consumeCode, { email, codeHash, token }); // throws on mismatch
     return { token, email };

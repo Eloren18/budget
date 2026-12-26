@@ -25,6 +25,10 @@ export const save = mutation({
     const s = await sessionOf(ctx, token);
     if (!s) throw new ConvexError("Not signed in.");
     if (data.length > 900_000) throw new ConvexError("Budget too large to sync."); // stay under Convex's 1MiB doc limit
+    // Only a budget object may be stored: no arbitrary text in the database.
+    let ok = false;
+    try { const d = JSON.parse(data); ok = !!d && typeof d === "object" && !Array.isArray(d); } catch {}
+    if (!ok || !Number.isFinite(updatedAt) || updatedAt < 0) throw new ConvexError("That budget could not be saved.");
     const row = await ctx.db
       .query("budgets")
       .withIndex("by_email", (q) => q.eq("email", s.email))

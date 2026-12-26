@@ -1,6 +1,6 @@
 import { ConvexError, v } from "convex/values";
 import { mutation, query, type QueryCtx } from "./_generated/server";
-import { ADMIN_EMAIL, norm, sessionOf } from "./lib";
+import { ADMIN_EMAIL, isEmail, norm, sessionOf } from "./lib";
 
 async function requireAdmin(ctx: QueryCtx, token: string) {
   const s = await sessionOf(ctx, token);
@@ -26,8 +26,8 @@ export const add = mutation({
   returns: v.null(),
   handler: async (ctx, args) => {
     await requireAdmin(ctx, args.token);
-    const email = norm(args.email);
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new ConvexError("Enter a valid email address.");
+    const email = args.email.length > 400 ? "" : norm(args.email);
+    if (!isEmail(email)) throw new ConvexError("Enter a valid email address.");
     if (email === ADMIN_EMAIL) throw new ConvexError("That's you — you're always allowed.");
     const dup = await ctx.db
       .query("access")
