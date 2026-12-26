@@ -147,7 +147,8 @@ export const consumeCode = internalMutation({
         .query("access")
         .withIndex("by_email", (q) => q.eq("email", email))
         .first());
-    if (!stillAllowed) throw new ConvexError("This app is invite-only — that email isn't on the access list.");
+    // Same answer as a wrong code, so guessing here can't reveal who is on the access list.
+    if (!stillAllowed) throw new ConvexError("That code didn't work — check it and try again.");
     const otp = await ctx.db
       .query("otps")
       .withIndex("by_email", (q) => q.eq("email", email))
